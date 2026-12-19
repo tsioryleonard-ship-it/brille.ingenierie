@@ -328,14 +328,21 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 #rc .act{display:block!important;margin-top:14px;text-align:left}
 #rc .act summary{width:100%;box-sizing:border-box}
 #rc .act .actb,#rc .act .actb *{hyphens:none;-webkit-hyphens:none;text-align:left}
-#rc .act .fn{font-size:15px}
+#rc .act .actb .fp{background:transparent!important;padding:4px 0;margin:6px 0 0}
+#rc .act .actb .fi{background:#f3eef7}
+#rc .act .fn,#rc .act .fn[style]{font-size:16px;font-weight:400!important;line-height:1.55}
 #rc .act summary{cursor:pointer;list-style:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;background:linear-gradient(90deg,#fdd5d8 0%,#fde1c8 20%,#faf6d2 38%,#e0ecd6 58%,#d8e4f3 78%,#ecdcee 100%);display:flex;align-items:center;justify-content:space-between;gap:10px}
 #rc .act summary::-webkit-details-marker{display:none}
 #rc .act summary::after{content:'›';font-size:22px;line-height:1;color:#8a8190;transition:transform .2s}
 #rc .act[open] summary::after{transform:rotate(90deg)}
 #rc .act .actb{margin-top:10px}
 #rc .act .actb>p{margin:0 4px 8px;font-size:.9em}
-#rc .dt.soutien summary{background:#a8dbeb}
+#rc .dt.soutien summary{background:#fff;box-shadow:0 8px 24px rgba(92,64,120,.12)}
+#rc .lien{text-align:center;font-size:14px;color:#5d5463;margin:18px 8px 6px;line-height:1.6}
+#rc .lien a{color:#261f2b;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#rc .lien span{display:block;font-size:12.5px;margin-top:8px}
+#rc .lien .sg{display:block;font-family:'Gruppo',sans-serif;-webkit-text-stroke:.5px #000;font-size:20px;color:#000;margin-top:10px;font-weight:400}
+#rc .sout .nt{font-size:12px;color:#5d5463;margin:12px 0 0;line-height:1.6}
 /* ===== En-tête façon Étincelle : barre blanche arrondie, ombre douce ===== */
 .top{background:transparent;border-radius:0;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 4px 4px!important;margin:0 0 10px;gap:12px}
 .top img{height:62px!important;width:auto}
@@ -840,15 +847,19 @@ const RES={
     adult:"Cette fleur t'appartient : tu choisis si ton parent peut y répondre à son tour pour comparer vos regards, ou si tu préfères la garder pour toi."}
 };
 
-function SOUTIEN(kid){
+function FOOT(kid,sorted,note,link){
+  return (sorted?DETAIL(sorted):'')+SOUTIEN(kid,note)
+   +(link?'<p class="lien">Pour en savoir plus sur BRILLE et mes ateliers : <a href="https://linktr.ee/Brilleingenierie" target="_blank" rel="noopener noreferrer">Découvrir BRILLE</a><br><span>Une demande à votre centre, votre association ou votre école m\'aide à venir animer un atelier pour les familles.</span></p>':'');
+}
+function SOUTIEN(kid,note){
   const num=function(t,n,h){return '<li><span>'+t+'</span><a href="tel:'+h+'"><b>'+n+'</b></a></li>';};
   return '<details class="dt soutien"><summary>Besoin d\'un soutien ?</summary><div class="sout"><p>'
    +(kid?'Tu n\'as pas à tout porter seul·e. Un adulte de confiance (parent, enseignant, animateur…) peut t\'écouter et t\'aider. En cas de besoin immédiat :'
         :'Vous n\'avez pas à tout porter seul·e. Un professionnel de la structure qui vous accueille (référent famille, animateur, enseignant) peut vous écouter et vous orienter. En cas de besoin immédiat :')
-   +'</p><ul class="numeros">'+num('Enfant en danger ou inquiétude pour un enfant','119','119')+num('Prévention du suicide, écoute 24h/24','3114','3114')+num('Urgence médicale / urgence en Europe','15 · 112','112')+'</ul></div></details>';
+   +'</p><ul class="numeros">'+num('Enfant en danger ou inquiétude pour un enfant','119','119')+num('Prévention du suicide, écoute 24h/24','3114','3114')+num('Urgence médicale / urgence en Europe','15 · 112','112')+'</ul>'+(note?'<p class="nt">'+note+'</p>':'')+'</div></details>';
 }
 function FETE(top,msg){
-  return '<div class="fete"><div class="ft">Ce qui brille le plus</div>'+top.map(function(x){return '<div class="fp" style="background:'+x.p.color+'"><span class="fi">'+ICO(x.p)+'</span><span class="fn">'+x.p.name+'</span><span class="fs">★</span></div>';}).join('')+(msg?'<p>'+msg+'</p>':'')+'</div>';
+  return '<div class="fete"><div class="ft">Ce qui brille le plus</div>'+top.map(function(x){return '<div class="fp" style="background:color-mix(in srgb,'+x.p.color+' 38%,#fff)"><span class="fi">'+ICO(x.p)+'</span><span class="fn">'+x.p.name+'</span><span class="fs">★</span></div>';}).join('')+(msg?'<p>'+msg+'</p>':'')+'</div>';
 }
 function ico2(list){return list.map(function(x){return ICO(x.p,'ti')+' <b>'+x.p.name+'</b>';}).join('<br>');}
 
@@ -871,14 +882,12 @@ function results(){stopSpeak();
   if(IS_E){
     const code='QVE-'+sc.map(x=>Math.round(x.s*9/100)).join('');
     h+='<div class="rhero"><h2 class="t">🌸 '+(nom?'La fleur de '+nom:(BAND==='t'?'La fleur de l\'enfant':'Ta fleur'))+' !</h2><p>'+RES[BAND].hero+'</p></div>'+fl;
-    h+=FETE(top,RES[BAND].top);
+    h+=FETE(top,'');
     h+=TEASE(low,true,BAND==='t');
-    h+=DETAIL(sorted);
-    h+='<div class="box" style="background:var(--jaune)"><h3 class="t">👨‍👩‍👧 Au tour du parent</h3><p>'+RES[BAND].adult+'</p><div style="text-align:center;margin:12px 0">'
+    h+='<div class="box" style="background:var(--jaune)"><h3 class="t">👨‍👩‍👧 Au tour du parent</h3><p>'+RES[BAND].adult+'</p><div style="text-align:center;margin:12px 0 4px">'
       +(PENDING_P?'<button class="btn" onclick="openCompare(\''+code+'\',\''+PENDING_P+'\')">🪞 Voir nos deux fleurs</button>':'<button class="btn" onclick="toParent(\''+code+'\')">Passer au parent →</button>')
-      +'</div><p style="font-size:.9em">🔑 <b>Mon code secret.</b> '+RES[BAND].code+'</p><div class="code">'+code+'</div><div style="text-align:center"><button class="btn sec" style="padding:8px 16px;font-size:13px" onclick="copyCode(\''+code+'\')">📋 Copier mon code</button></div></div>';
-    if(BAND==='t')h+=CTA(low.p);
-    h+=SOUTIEN(IS_E&&BAND!=='t');h+='<div class="note">'+RES[BAND].note+'</div>';
+      +'</div><div class="hint" style="text-align:center;margin-top:10px">Autre appareil ? Mon code : <b>'+code+'</b> <button class="btn sec" style="padding:6px 14px;font-size:12px;margin-left:6px" onclick="copyCode(\''+code+'\')">📋 Copier</button></div></div>';
+    h+=FOOT(BAND!=='t',sorted,RES[BAND].note,BAND==='t');
     h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Rejouer</button></div>';
   } else {
     const cc=info.code?parseCode(info.code):null;
@@ -889,14 +898,12 @@ function results(){stopSpeak();
     } else {
       const msg=glob>=70?(nom?nom+' semble':'Votre enfant semble')+' bien s\'épanouir dans l\'ensemble.':glob>=45?'De beaux pétales à renforcer ensemble.':'Il y a de belles pistes à explorer ensemble, pas à pas.';
       h+='<div class="rhero"><h2 class="t">🌸 '+(nom?'La fleur de '+nom:'La fleur de votre enfant')+'</h2><p>'+msg+'</p></div>'+fl;
-      h+=FETE(top,'Voilà ce qui va le mieux en ce moment : de quoi se réjouir ensemble.');
+      h+=FETE(top,'');
       h+=TEASE(low,false);
-      h+=DETAIL(sorted);
       h+='<div class="box" style="background:var(--jaune)"><h3 class="t">🪞 Et si on regardait nos deux fleurs ?</h3><p>Votre enfant peut faire sa fleur maintenant, sur cet appareil : vous verrez ensemble où vos regards se rejoignent ou diffèrent.</p><div style="text-align:center;margin-top:12px">'
         +('<button class="btn" onclick="toChild(\''+pcode+'\')">🌈 Faire la fleur avec mon enfant</button>')
         +'</div><div class="hint" style="text-align:center;margin-top:12px">Votre code, si vous préférez comparer plus tard ou sur un autre appareil : <b>'+pcode+'</b> <button class="btn sec" style="padding:6px 14px;font-size:12px;margin-left:6px" onclick="copyCode(\''+pcode+'\')">📋 Copier</button><br><br><button class="btn sec" style="padding:8px 16px;font-size:13px" onclick="openCompare(\'\',\''+pcode+'\')">🪞 J\'ai déjà le code de mon enfant</button></div></div>';
-      h+=CTA(low.p);
-      h+=SOUTIEN(false);h+='<div class="note">Cet aperçu est un support de réflexion ; ce n\'est pas un diagnostic. En cas d\'inquiétude, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).</div>';
+      h+=FOOT(false,sorted,'Cet aperçu est un support de réflexion ; ce n\'est pas un diagnostic. En cas d\'inquiétude, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).',true);
       h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Refaire l\'audit</button></div>';
     }
   }
@@ -906,7 +913,7 @@ function results(){stopSpeak();
     const t=b.querySelector('h3');if(t){const m=t.textContent.replace(/^[^\p{L}]+/u,'');t.innerHTML='<span class="hl">'+m+'</span>';}
   });
   document.querySelectorAll('#rc .rhero h2').forEach(function(t){t.textContent=t.textContent.replace(/^[^\p{L}]+/u,'');});
-  document.querySelectorAll('#rc .rc').forEach(function(r){const i=r.querySelector('.ic');if(i&&i.style.background)r.style.background=i.style.background;});
+  document.querySelectorAll('#rc .rc').forEach(function(r){const i=r.querySelector('.ic');if(i&&i.style.background)r.style.background='color-mix(in srgb,'+i.style.background+' 40%,#fff)';});
   go('p-res');sfx('fanfare');for(let i=0;i<7;i++)setTimeout(()=>sfx('petal',i),700+i*120);setTimeout(()=>{for(let i=0;i<14;i++)setTimeout(()=>{const d=document.createElement('div');d.className='particle';d.textContent=['✨','⭐','🌟','💫','🌸','🎉'][i%6];d.style.left=(10+Math.random()*80)+'vw';d.style.top=(10+Math.random()*50)+'vh';const a=Math.random()*6.28,r=70+Math.random()*50;d.style.setProperty('--tx',Math.cos(a)*r+'px');d.style.setProperty('--ty',Math.sin(a)*r+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),950);},i*60);},300);
   sendToSheet(sc,glob);
 }
@@ -944,9 +951,7 @@ function crossView(nom,E,P){
   h+='<h3 class="t" style="font-size:22px;margin:18px 0 10px">👀 Pétale par pétale</h3><div class="xgrid">'+rows.map(r=>crossRow(r,false)).join('')+'</div>';
   const f=rows.filter(r=>r.k==='low'||r.k==='high').sort((a,b)=>b.ad-a.ad)[0];
   h+='<div class="box" style="background:var(--jaune)"><h3 class="t">💬 Et maintenant, on en parle ?</h3>'+(f?'<p>Le plus grand écart : '+ICO(f.p,'ti')+' <b>'+f.p.name+'</b>. Une question pour commencer :</p><div class="xq">💬 « '+CROSS_Q[f.i]+' »</div>'+ACTIONDET(f.p):'<p>Choisissez le pétale qui brille le plus et racontez-vous ce qui marche si bien.</p>')+'</div>';
-  h+=CTA(f?f.p:rows.slice().sort(function(a,b){return (a.e+a.pa)-(b.e+b.pa);})[0].p);
-  h+=SOUTIEN(false);
-  h+='<div class="note">Un écart n\'est pas une erreur : chacun voit une partie de la même réalité. Cet outil est un support de dialogue, pas un diagnostic. Si votre enfant exprime une souffrance importante, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).</div>';
+  h+=FOOT(false,null,'Un écart n\'est pas une erreur : chacun voit une partie de la même réalité. Cet outil est un support de dialogue, pas un diagnostic. Si votre enfant exprime une souffrance importante, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).',true);
   return h;
 }
 
@@ -966,7 +971,7 @@ const ACTIONS={
  7:"Chacun dit une chose dont il est fier cette semaine, et vous la célébrez ensemble."
 };
 function ACTIONDET(p){
-  return '<details class="act"><summary style="background:'+p.color+'">Ma petite action</summary><div class="actb"><p>Une seule, à faire ensemble cette semaine : c\'est ce qui crée du lien dans une famille.</p><div class="fp" style="background:'+p.color+'"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
+  return '<details class="act"><summary style="background:color-mix(in srgb,'+p.color+' 38%,#fff)">Ma petite action</summary><div class="actb"><p>Une seule, à faire ensemble cette semaine : c\'est ce qui crée du lien dans une famille.</p><div class="fp" style="background:color-mix(in srgb,'+p.color+' 38%,#fff)"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
 }
 function CTA(p){
   return '<div class="fete" style="background:linear-gradient(180deg,#e9f3dc 0%,#fff 75%)"><div class="ft" style="margin-bottom:10px">Pour aller plus loin</div>'
