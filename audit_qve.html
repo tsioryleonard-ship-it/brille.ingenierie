@@ -325,6 +325,16 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .numeros{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .numeros li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#faf7fc;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.35}
 .numeros a{color:#261f2b;text-decoration:none;flex:none;background:#f8f4b8;border-radius:999px;padding:6px 14px;font-size:17px}
+#rc .act{display:block!important;margin-top:14px;text-align:left}
+#rc .act summary{width:100%;box-sizing:border-box}
+#rc .act .actb,#rc .act .actb *{hyphens:none;-webkit-hyphens:none;text-align:left}
+#rc .act .fn{font-size:15px}
+#rc .act summary{cursor:pointer;list-style:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;background:linear-gradient(90deg,#fdd5d8 0%,#fde1c8 20%,#faf6d2 38%,#e0ecd6 58%,#d8e4f3 78%,#ecdcee 100%);display:flex;align-items:center;justify-content:space-between;gap:10px}
+#rc .act summary::-webkit-details-marker{display:none}
+#rc .act summary::after{content:'›';font-size:22px;line-height:1;color:#8a8190;transition:transform .2s}
+#rc .act[open] summary::after{transform:rotate(90deg)}
+#rc .act .actb{margin-top:10px}
+#rc .act .actb>p{margin:0 4px 8px;font-size:.9em}
 /* ===== En-tête façon Étincelle : barre blanche arrondie, ombre douce ===== */
 .top{background:transparent;border-radius:0;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 4px 4px!important;margin:0 0 10px;gap:12px}
 .top img{height:62px!important;width:auto}
@@ -861,12 +871,12 @@ function results(){stopSpeak();
     const code='QVE-'+sc.map(x=>Math.round(x.s*9/100)).join('');
     h+='<div class="rhero"><h2 class="t">🌸 '+(nom?'La fleur de '+nom:(BAND==='t'?'La fleur de l\'enfant':'Ta fleur'))+' !</h2><p>'+RES[BAND].hero+'</p></div>'+fl;
     h+=FETE(top,RES[BAND].top);
-    h+=TEASE(low,true);
+    h+=TEASE(low,true,BAND==='t');
     h+=DETAIL(sorted);
     h+='<div class="box" style="background:var(--jaune)"><h3 class="t">👨‍👩‍👧 Au tour du parent</h3><p>'+RES[BAND].adult+'</p><div style="text-align:center;margin:12px 0">'
       +(PENDING_P?'<button class="btn" onclick="openCompare(\''+code+'\',\''+PENDING_P+'\')">🪞 Voir nos deux fleurs</button>':'<button class="btn" onclick="toParent(\''+code+'\')">Passer au parent →</button>')
       +'</div><p style="font-size:.9em">🔑 <b>Mon code secret.</b> '+RES[BAND].code+'</p><div class="code">'+code+'</div><div style="text-align:center"><button class="btn sec" style="padding:8px 16px;font-size:13px" onclick="copyCode(\''+code+'\')">📋 Copier mon code</button></div></div>';
-    if(BAND==='t')h+=CTA(false);
+    if(BAND==='t')h+=CTA(low.p);
     h+=SOUTIEN(IS_E&&BAND!=='t');h+='<div class="note">'+RES[BAND].note+'</div>';
     h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Rejouer</button></div>';
   } else {
@@ -884,7 +894,7 @@ function results(){stopSpeak();
       h+='<div class="box" style="background:var(--jaune)"><h3 class="t">🪞 Et si on regardait nos deux fleurs ?</h3><p>Votre enfant peut faire sa fleur maintenant, sur cet appareil : vous verrez ensemble où vos regards se rejoignent ou diffèrent.</p><div style="text-align:center;margin-top:12px">'
         +('<button class="btn" onclick="toChild(\''+pcode+'\')">🌈 Faire la fleur avec mon enfant</button>')
         +'</div><div class="hint" style="text-align:center;margin-top:12px">Votre code, si vous préférez comparer plus tard ou sur un autre appareil : <b>'+pcode+'</b> <button class="btn sec" style="padding:6px 14px;font-size:12px;margin-left:6px" onclick="copyCode(\''+pcode+'\')">📋 Copier</button><br><br><button class="btn sec" style="padding:8px 16px;font-size:13px" onclick="openCompare(\'\',\''+pcode+'\')">🪞 J\'ai déjà le code de mon enfant</button></div></div>';
-      h+=CTA(false);
+      h+=CTA(low.p);
       h+=SOUTIEN(false);h+='<div class="note">Cet aperçu est un support de réflexion ; ce n\'est pas un diagnostic. En cas d\'inquiétude, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).</div>';
       h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Refaire l\'audit</button></div>';
     }
@@ -932,26 +942,37 @@ function crossView(nom,E,P){
   h+='<div class="duo"><div><div class="flower" aria-hidden="true">'+flower(E.map(v=>v/100),{anim:true})+'</div>🌈 L\'enfant</div><div><div class="flower" aria-hidden="true">'+flower(P.map(v=>v/100),{anim:true})+'</div>🏠 Le parent</div></div>';
   h+='<h3 class="t" style="font-size:22px;margin:18px 0 10px">👀 Pétale par pétale</h3><div class="xgrid">'+rows.map(r=>crossRow(r,false)).join('')+'</div>';
   const f=rows.filter(r=>r.k==='low'||r.k==='high').sort((a,b)=>b.ad-a.ad)[0];
-  h+='<div class="box" style="background:var(--jaune)"><h3 class="t">💬 Et maintenant, on en parle ?</h3>'+(f?'<p>Le plus grand écart : '+ICO(f.p,'ti')+' <b>'+f.p.name+'</b>. Une question pour commencer :</p><div class="xq">💬 « '+CROSS_Q[f.i]+' »</div>':'<p>Choisissez le pétale qui brille le plus et racontez-vous ce qui marche si bien.</p>')+'</div>';
-  h+=CTA(false);
+  h+='<div class="box" style="background:var(--jaune)"><h3 class="t">💬 Et maintenant, on en parle ?</h3>'+(f?'<p>Le plus grand écart : '+ICO(f.p,'ti')+' <b>'+f.p.name+'</b>. Une question pour commencer :</p><div class="xq">💬 « '+CROSS_Q[f.i]+' »</div>'+ACTIONDET(f.p):'<p>Choisissez le pétale qui brille le plus et racontez-vous ce qui marche si bien.</p>')+'</div>';
+  h+=CTA(f?f.p:rows.slice().sort(function(a,b){return (a.e+a.pa)-(b.e+b.pa);})[0].p);
   h+=SOUTIEN(false);
   h+='<div class="note">Un écart n\'est pas une erreur : chacun voit une partie de la même réalité. Cet outil est un support de dialogue, pas un diagnostic. Si votre enfant exprime une souffrance importante, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).</div>';
   return h;
 }
 
-function TEASE(x,kid){
+function TEASE(x,kid,act){
   const p=x.p;
   return '<div class="box" style="background:'+p.color+'"><h3 class="t">💧 '+(kid?'Un pétale a envie d\'être arrosé':'Le pétale à arroser en premier')+'</h3><p style="font-size:1.15em">'+ICO(p,'ti')+' <b>'+p.name+'</b></p>'
-   +'<p style="margin-top:8px">'+(kid?'C\'est celui dont tu peux parler avec un adulte de confiance.':'Ce n\'est pas un défaut : c\'est là que votre attention aura le plus d\'effet.')+'</p></div>';
+   +'<p style="margin-top:8px">'+(kid?'C\'est celui dont tu peux parler avec un adulte de confiance.':'Ce n\'est pas un défaut : c\'est là que votre famille a besoin de créer du lien.')+'</p>'+((!kid||act)?ACTIONDET(p):'')+'</div>';
 }
 
-function CTA(kid){
-  return '<div class="box" style="background:var(--vert)"><h3 class="t">🌱 Et après ?</h3>'
-   +(kid
-    ?'<p>Tu aimerais faire un atelier avec moi ? Parles-en à ton parent : il peut me suivre sur mes réseaux pour savoir où aura lieu mon prochain atelier.</p><p style="margin-top:8px">Tu peux aussi demander à ton centre ou à ton école si je pourrais venir !</p>'
-    :'<p>Suivez-moi sur mes réseaux pour savoir où aura lieu mon prochain atelier.</p><p style="margin-top:8px">Et si l\'envie vous prend, faites une demande à votre centre, votre association ou votre école : je serais ravie de venir y animer un atelier pour les familles.</p>')
-   +'<div class="rs">'+[['Instagram','https://www.instagram.com/brille.ingenierie'],['TikTok','https://www.tiktok.com/@brille.ingenierie'],['Facebook','https://www.facebook.com/profile.php?id=61579674622397'],['LinkedIn','https://www.linkedin.com/in/rindra-tsiory-leonard-a47ab4397']].map(function(r){return '<a class="rsl" href="'+r[1]+'" target="_blank" rel="noopener noreferrer">'+r[0]+'</a>';}).join('')+'</div>'
-   +'<div class="t sig">Rindra Tsiory</div></div>';
+const ACTIONS={
+ 1:"Choisissez ensemble un petit rituel du quotidien (ranger, préparer le sac, le coucher) et décidez qui fait quoi.",
+ 2:"Ce soir, chacun dit une émotion de sa journée et ce qui l'a aidé. On écoute, sans chercher à corriger.",
+ 3:"Demandez-lui de vous apprendre quelque chose qu'il aime ou qu'il a découvert cette semaine.",
+ 4:"Prenez dix minutes rien qu'à deux, sans écran, pour un jeu ou une discussion choisis par lui.",
+ 5:"Choisissez ensemble une règle de la maison : pourquoi elle existe, et ce que chacun en pense.",
+ 6:"Prévoyez ensemble un temps pour bouger ou se reposer cette semaine, choisi par l'enfant.",
+ 7:"Chacun dit une chose dont il est fier cette semaine, et vous la célébrez ensemble."
+};
+function ACTIONDET(p){
+  return '<details class="act"><summary>Ma petite action</summary><div class="actb"><p>Une seule, à faire ensemble cette semaine : c\'est ce qui crée du lien dans une famille.</p><div class="fp" style="background:'+p.color+'"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
+}
+function CTA(p){
+  return '<div class="fete" style="background:linear-gradient(180deg,#e9f3dc 0%,#fff 75%)"><div class="ft" style="margin-bottom:10px">Pour aller plus loin</div>'
+   +'<p style="margin:0 4px">Pour en savoir plus sur BRILLE et mes ateliers :</p>'
+   +'<div class="rs"><a class="rsl" href="https://linktr.ee/Brilleingenierie" target="_blank" rel="noopener noreferrer">Découvrir BRILLE</a></div>'
+   +'<p style="margin:8px 4px 0;font-size:.85em;color:#5d5463">Et si vous le souhaitez, faites une demande à votre centre, votre association ou votre école : je serais ravie de venir y animer un atelier pour les familles.</p>'
+   +'<div class="ft sig" style="font-size:20px;margin:14px 0 0;-webkit-text-stroke:.5px #000">Rindra Tsiory</div></div>';
 }
 
 function sendToSheet(sc,g){
