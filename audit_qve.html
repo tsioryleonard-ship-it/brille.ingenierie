@@ -286,11 +286,11 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .flower .sh.g2,.flower .sh.g3{background-repeat:no-repeat}
 .flower .sh.g2{background-image:radial-gradient(circle at 22% 30%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 68% 24%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 46% 58%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 80% 68%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 30% 82%,#fff 0,rgba(255,255,255,0) 8%);animation:shin .6s 1.5s both,shtw 1.7s 2.1s ease-in-out infinite alternate}
 .flower .sh.g3{background-image:radial-gradient(circle at 36% 18%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 58% 36%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 20% 56%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 74% 52%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 52% 84%,#fff 0,rgba(255,255,255,0) 8%);animation:shin .6s 1.5s both,shtw 1.7s 2.95s ease-in-out infinite alternate}
-.flower .sh.g4{background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%);background-size:320% 100%;animation:shin .5s 1.5s both,shsw 3.4s 2.2s ease-in-out infinite}
+.flower .sh.g4{background:radial-gradient(circle at 50% 52%,transparent 34%,rgba(255,255,255,.9) 46%,rgba(255,255,255,.35) 54%,transparent 62%) no-repeat 50% 52%;background-size:0% 0%;opacity:1;animation:shout 3.2s 1.6s ease-out infinite}
 @keyframes shin{from{opacity:0}to{opacity:1}}
 @keyframes shpulse{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes shtw{0%{opacity:.15}100%{opacity:1}}
-@keyframes shsw{0%{background-position:100% 0}60%,100%{background-position:0% 0}}
+@keyframes shout{0%{background-size:0% 0%;opacity:0}12%{opacity:1}70%{background-size:270% 270%;opacity:0}100%{background-size:270% 270%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.flower .sh{animation:none;opacity:.8}}
 .ti.hs{filter:drop-shadow(0 0 3px #fff6b0) drop-shadow(0 0 8px #f9c74f)}
 .flower .sp{position:absolute;font-size:clamp(18px,5.5vw,30px);line-height:1;transform:translate(-50%,-50%);pointer-events:none;animation:twk 1.8s ease-in-out infinite}
@@ -306,6 +306,19 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 #p-home .choice{max-width:none;width:100%}
 #p-home .btn.big{box-shadow:0 8px 24px rgba(92,64,120,.12);text-align:left;border-radius:30px}
 #p-home .install,#p-home .btn.sec{margin-left:auto;margin-right:auto}
+.rs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}
+.rsl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:999px;background:linear-gradient(90deg,#fdd5d8,#fde1c8 22%,#faf6d2 40%,#e0ecd6 60%,#d8e4f3 80%,#ecdcee);color:#261f2b;font-weight:700;font-size:14px;text-decoration:none;transition:transform .15s}
+.rsl:hover{transform:translateY(-2px)}
+#rc .fete{position:relative;overflow:hidden;margin:16px 0;padding:24px 16px 18px;border-radius:30px;background:linear-gradient(180deg,#fff6d8 0%,#fff 70%);box-shadow:0 8px 24px rgba(92,64,120,.12);text-align:center}
+#rc .fete::before{content:'';position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;background:radial-gradient(circle at 8% 40%,#f5abaf 0 4px,transparent 5px),radial-gradient(circle at 20% 22%,#a4c2e7 0 3px,transparent 4px),radial-gradient(circle at 33% 52%,#f8d65a 0 4px,transparent 5px),radial-gradient(circle at 47% 20%,#cbe1b6 0 3px,transparent 4px),radial-gradient(circle at 61% 48%,#b8aed7 0 4px,transparent 5px),radial-gradient(circle at 75% 24%,#f49f4c 0 3px,transparent 4px),radial-gradient(circle at 88% 44%,#a8dbeb 0 4px,transparent 5px),radial-gradient(circle at 96% 20%,#ebc6e0 0 3px,transparent 4px)}
+#rc .fete .ft{position:relative;font-family:'Gruppo',sans-serif;-webkit-text-stroke:.7px #000;font-size:clamp(22px,6vw,28px);color:#000;margin-bottom:14px}
+#rc .fete .ft::after{content:'';display:block;width:84px;height:5px;border-radius:99px;margin:10px auto 0;background:linear-gradient(90deg,#f5abaf,#fdd5a5,#f8f4b8,#cbe1b6,#a4c2e7,#b8aed7)}
+#rc .fp{display:flex;align-items:center;gap:12px;text-align:left;border-radius:26px;padding:10px 14px 10px 10px;margin:10px 0}
+#rc .fp .fi{flex:none;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center}
+#rc .fp .fi .pi{width:38px;height:38px}
+#rc .fp .fn{flex:1;font-weight:700;line-height:1.25;font-size:clamp(15px,4.2vw,18px)}
+#rc .fp .fs{flex:none;width:32px;height:32px;border-radius:50%;background:#f9c74f;color:#fff;display:grid;place-items:center;font-size:17px;border:2px solid #fff}
+#rc .fete p{position:relative;margin:12px 4px 0;color:#5d5463;font-size:clamp(14px,3.8vw,16px)}
 /* ===== En-tête façon Étincelle : barre blanche arrondie, ombre douce ===== */
 .top{background:transparent;border-radius:0;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 4px 4px!important;margin:0 0 10px;gap:12px}
 .top img{height:62px!important;width:auto}
@@ -810,6 +823,9 @@ const RES={
     adult:"Cette fleur t'appartient : tu choisis si ton parent peut y répondre à son tour pour comparer vos regards, ou si tu préfères la garder pour toi."}
 };
 
+function FETE(top,msg){
+  return '<div class="fete"><div class="ft">Ce qui brille le plus</div>'+top.map(function(x){return '<div class="fp" style="background:'+x.p.color+'"><span class="fi">'+ICO(x.p)+'</span><span class="fn">'+x.p.name+'</span><span class="fs">★</span></div>';}).join('')+(msg?'<p>'+msg+'</p>':'')+'</div>';
+}
 function ico2(list){return list.map(function(x){return ICO(x.p,'ti')+' <b>'+x.p.name+'</b>';}).join('<br>');}
 
 function rcard(x){
@@ -831,7 +847,7 @@ function results(){stopSpeak();
   if(IS_E){
     const code='QVE-'+sc.map(x=>Math.round(x.s*9/100)).join('');
     h+='<div class="rhero"><h2 class="t">🌸 '+(nom?'La fleur de '+nom:(BAND==='t'?'La fleur de l\'enfant':'Ta fleur'))+' !</h2><p>'+RES[BAND].hero+'</p></div>'+fl;
-    h+='<div class="box" style="background:'+top[0].p.color+'"><h3 class="t">✨ Ce qui brille le plus</h3><p>'+ico2(top)+'<br><br>'+RES[BAND].top+'</p></div>';
+    h+=FETE(top,RES[BAND].top);
     h+=TEASE(low,true);
     h+=DETAIL(sorted);
     h+='<div class="box" style="background:var(--jaune)"><h3 class="t">👨‍👩‍👧 Au tour du parent</h3><p>'+RES[BAND].adult+'</p><div style="text-align:center;margin:12px 0">'
@@ -849,7 +865,7 @@ function results(){stopSpeak();
     } else {
       const msg=glob>=70?(nom?nom+' semble':'Votre enfant semble')+' bien s\'épanouir dans l\'ensemble.':glob>=45?'De beaux pétales à renforcer ensemble.':'Il y a de belles pistes à explorer ensemble, pas à pas.';
       h+='<div class="rhero"><h2 class="t">🌸 '+(nom?'La fleur de '+nom:'La fleur de votre enfant')+'</h2><p>'+msg+'</p></div>'+fl;
-      h+='<div class="box" style="background:var(--vert)"><h3 class="t">✨ Ce qui brille le plus</h3><p>'+ico2(top)+'</p></div>';
+      h+=FETE(top,'Voilà ce qui va le mieux en ce moment : de quoi se réjouir ensemble.');
       h+=TEASE(low,false);
       h+=DETAIL(sorted);
       h+='<div class="box" style="background:var(--jaune)"><h3 class="t">🪞 Et si on regardait nos deux fleurs ?</h3><p>Votre enfant peut faire sa fleur maintenant, sur cet appareil : vous verrez ensemble où vos regards se rejoignent ou diffèrent.</p><div style="text-align:center;margin-top:12px">'
@@ -920,6 +936,7 @@ function CTA(kid){
    +(kid
     ?'<p>Tu aimerais faire un atelier avec moi ? Parles-en à ton parent : il peut me suivre sur mes réseaux pour savoir où aura lieu mon prochain atelier.</p><p style="margin-top:8px">Tu peux aussi demander à ton centre ou à ton école si je pourrais venir !</p>'
     :'<p>Suivez-moi sur mes réseaux pour savoir où aura lieu mon prochain atelier.</p><p style="margin-top:8px">Et si l\'envie vous prend, faites une demande à votre centre, votre association ou votre école : je serais ravie de venir y animer un atelier pour les familles.</p>')
+   +'<div class="rs">'+[['Instagram','https://www.instagram.com/brille.ingenierie'],['TikTok','https://www.tiktok.com/@brille.ingenierie'],['Facebook','https://www.facebook.com/profile.php?id=61579674622397'],['LinkedIn','https://www.linkedin.com/in/rindra-tsiory-leonard-a47ab4397']].map(function(r){return '<a class="rsl" href="'+r[1]+'" target="_blank" rel="noopener noreferrer">'+r[0]+'</a>';}).join('')+'</div>'
    +'<div class="t sig">Rindra Tsiory</div></div>';
 }
 
