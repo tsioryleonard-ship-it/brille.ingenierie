@@ -551,7 +551,7 @@ function flower(states,opts){
     const fil='grayscale('+gray+')';
     s+='<img class="pt'+(opts.anim?' bl':'')+'" alt="" src="'+p.src+'" style="left:'+p.l+'%;top:'+p.t+'%;width:'+p.w+'%;height:'+p.h+'%;transform-origin:'+p.ox+'% '+p.oy+'%;transform:scale('+sc+');opacity:'+(top?1:op)+';filter:'+fil+';--s:'+sc+';--o:'+(top?1:op)+';--d:'+(i*0.12)+'s">';
     if(top){const bs='left:'+p.l+'%;top:'+p.t+'%;width:'+p.w+'%;height:'+p.h+'%;transform-origin:'+p.ox+'% '+p.oy+'%;transform:scale('+sc+');--m:url(\''+p.src+'\');--dl:'+(i*0.3)+'s';
-      sp+=['g1','g2','g3','g4'].map(function(c){return '<span class="sh '+c+'" aria-hidden="true" style="'+bs+'"></span>';}).join('');}
+      sp+=['g4'].map(function(c){return '<span class="sh '+c+'" aria-hidden="true" style="'+bs+'"></span>';}).join('');}
   });
   s+=sp;
   const c=FL.center;
@@ -810,7 +810,7 @@ const RES={
     adult:"Cette fleur t'appartient : tu choisis si ton parent peut y répondre à son tour pour comparer vos regards, ou si tu préfères la garder pour toi."}
 };
 
-function ico2(list){return list.map(function(x){return ICO(x.p,'ti hs')+' <b>'+x.p.name+'</b>';}).join('<br>');}
+function ico2(list){return list.map(function(x){return ICO(x.p,'ti')+' <b>'+x.p.name+'</b>';}).join('<br>');}
 
 function rcard(x){
   const st=status(x.s);
