@@ -282,15 +282,17 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .hint:empty{display:none}
 /* Pétales qui brillent le plus : éclat qui part de l'intérieur, comme du brillant face au soleil */
 .flower .sh{position:absolute;pointer-events:none;-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:screen;opacity:0;animation-fill-mode:both}
-.flower .sh.g1{background:radial-gradient(circle at 50% 52%,#fff 0,rgba(255,247,170,.9) 30%,rgba(255,208,80,.5) 58%,rgba(255,200,60,.12) 82%);animation:shin .9s 1.3s both,shpulse 2.8s 2.2s ease-in-out infinite}
+.flower .sh.g1{background:linear-gradient(158deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.45) 20%,rgba(255,255,255,.08) 38%,transparent 48%),linear-gradient(0deg,rgba(255,255,255,.4) 0%,transparent 20%);opacity:0;animation:shin .9s 1.3s both}
 .flower .sh.g2,.flower .sh.g3{background-repeat:no-repeat}
 .flower .sh.g2{background-image:radial-gradient(circle at 22% 30%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 68% 24%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 46% 58%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 80% 68%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 30% 82%,#fff 0,rgba(255,255,255,0) 8%);animation:shin .6s 1.5s both,shtw 1.7s 2.1s ease-in-out infinite alternate}
 .flower .sh.g3{background-image:radial-gradient(circle at 36% 18%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 58% 36%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 20% 56%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 74% 52%,#fff 0,rgba(255,255,255,0) 8%),radial-gradient(circle at 52% 84%,#fff 0,rgba(255,255,255,0) 8%);animation:shin .6s 1.5s both,shtw 1.7s 2.95s ease-in-out infinite alternate}
-.flower .sh.g4{background:radial-gradient(circle at 50% 52%,transparent 34%,rgba(255,255,255,.9) 46%,rgba(255,255,255,.35) 54%,transparent 62%) no-repeat 50% 52%;background-size:0% 0%;opacity:1;animation:shout 3.2s 1.6s ease-out infinite}
+.flower .sh.g4{background:linear-gradient(115deg,transparent 43%,rgba(255,244,190,.5) 47.5%,#fff 50%,rgba(255,244,190,.5) 52.5%,transparent 57%) no-repeat;background-size:300% 100%;background-position:100% 0;opacity:1;animation:shgl 3.8s 1.6s ease-in-out infinite}
+.flower .sh.g5{background:radial-gradient(circle,#fff 0,rgba(255,240,170,.85) 14%,rgba(255,225,120,.3) 34%,transparent 60%) 68% 26%/34% 34% no-repeat,linear-gradient(90deg,transparent,#fff 50%,transparent) 68% 26%/56% 3px no-repeat,linear-gradient(0deg,transparent,#fff 50%,transparent) 68% 26%/3px 56% no-repeat;opacity:0;animation:shfl 3.8s 1.6s ease-in-out infinite}
 @keyframes shin{from{opacity:0}to{opacity:1}}
 @keyframes shpulse{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes shtw{0%{opacity:.15}100%{opacity:1}}
-@keyframes shout{0%{background-size:0% 0%;opacity:0}12%{opacity:1}70%{background-size:270% 270%;opacity:0}100%{background-size:270% 270%;opacity:0}}
+@keyframes shgl{0%{background-position:100% 0}34%,100%{background-position:0% 0}}
+@keyframes shfl{0%,10%{opacity:0}17%{opacity:1}28%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.flower .sh{animation:none;opacity:.8}}
 .ti.hs{filter:drop-shadow(0 0 3px #fff6b0) drop-shadow(0 0 8px #f9c74f)}
 .flower .sp{position:absolute;font-size:clamp(18px,5.5vw,30px);line-height:1;transform:translate(-50%,-50%);pointer-events:none;animation:twk 1.8s ease-in-out infinite}
@@ -310,7 +312,6 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .rsl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:999px;background:linear-gradient(90deg,#fdd5d8,#fde1c8 22%,#faf6d2 40%,#e0ecd6 60%,#d8e4f3 80%,#ecdcee);color:#261f2b;font-weight:700;font-size:14px;text-decoration:none;transition:transform .15s}
 .rsl:hover{transform:translateY(-2px)}
 #rc .fete{position:relative;overflow:hidden;margin:16px 0;padding:24px 16px 18px;border-radius:30px;background:linear-gradient(180deg,#fff6d8 0%,#fff 70%);box-shadow:0 8px 24px rgba(92,64,120,.12);text-align:center}
-#rc .fete::before{content:'';position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;background:radial-gradient(circle at 8% 40%,#f5abaf 0 4px,transparent 5px),radial-gradient(circle at 20% 22%,#a4c2e7 0 3px,transparent 4px),radial-gradient(circle at 33% 52%,#f8d65a 0 4px,transparent 5px),radial-gradient(circle at 47% 20%,#cbe1b6 0 3px,transparent 4px),radial-gradient(circle at 61% 48%,#b8aed7 0 4px,transparent 5px),radial-gradient(circle at 75% 24%,#f49f4c 0 3px,transparent 4px),radial-gradient(circle at 88% 44%,#a8dbeb 0 4px,transparent 5px),radial-gradient(circle at 96% 20%,#ebc6e0 0 3px,transparent 4px)}
 #rc .fete .ft{position:relative;font-family:'Gruppo',sans-serif;-webkit-text-stroke:.7px #000;font-size:clamp(22px,6vw,28px);color:#000;margin-bottom:14px}
 #rc .fete .ft::after{content:'';display:block;width:84px;height:5px;border-radius:99px;margin:10px auto 0;background:linear-gradient(90deg,#f5abaf,#fdd5a5,#f8f4b8,#cbe1b6,#a4c2e7,#b8aed7)}
 #rc .fp{display:flex;align-items:center;gap:12px;text-align:left;border-radius:26px;padding:10px 14px 10px 10px;margin:10px 0}
@@ -564,7 +565,7 @@ function flower(states,opts){
     const fil='grayscale('+gray+')';
     s+='<img class="pt'+(opts.anim?' bl':'')+'" alt="" src="'+p.src+'" style="left:'+p.l+'%;top:'+p.t+'%;width:'+p.w+'%;height:'+p.h+'%;transform-origin:'+p.ox+'% '+p.oy+'%;transform:scale('+sc+');opacity:'+(top?1:op)+';filter:'+fil+';--s:'+sc+';--o:'+(top?1:op)+';--d:'+(i*0.12)+'s">';
     if(top){const bs='left:'+p.l+'%;top:'+p.t+'%;width:'+p.w+'%;height:'+p.h+'%;transform-origin:'+p.ox+'% '+p.oy+'%;transform:scale('+sc+');--m:url(\''+p.src+'\');--dl:'+(i*0.3)+'s';
-      sp+=['g4'].map(function(c){return '<span class="sh '+c+'" aria-hidden="true" style="'+bs+'"></span>';}).join('');}
+      sp+=['g1','g4','g5'].map(function(c){return '<span class="sh '+c+'" aria-hidden="true" style="'+bs+'"></span>';}).join('');}
   });
   s+=sp;
   const c=FL.center;
