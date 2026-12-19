@@ -309,7 +309,7 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 #p-home .btn.big{box-shadow:0 8px 24px rgba(92,64,120,.12);text-align:left;border-radius:30px}
 #p-home .install,#p-home .btn.sec{margin-left:auto;margin-right:auto}
 .rs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}
-.rsl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:999px;background:linear-gradient(90deg,#fdd5d8,#fde1c8 22%,#faf6d2 40%,#e0ecd6 60%,#d8e4f3 80%,#ecdcee);color:#261f2b;font-weight:700;font-size:14px;text-decoration:none;transition:transform .15s}
+.rsl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border-radius:999px;background:#fdd5a5;color:#261f2b;font-weight:700;font-size:14px;text-decoration:none;transition:transform .15s}
 .rsl:hover{transform:translateY(-2px)}
 #rc .fete{position:relative;overflow:hidden;margin:16px 0;padding:24px 16px 18px;border-radius:30px;background:linear-gradient(180deg,#fff6d8 0%,#fff 70%);box-shadow:0 8px 24px rgba(92,64,120,.12);text-align:center}
 #rc .fete .ft{position:relative;font-family:'Gruppo',sans-serif;-webkit-text-stroke:.7px #000;font-size:clamp(22px,6vw,28px);color:#000;margin-bottom:14px}
@@ -335,6 +335,7 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 #rc .act[open] summary::after{transform:rotate(90deg)}
 #rc .act .actb{margin-top:10px}
 #rc .act .actb>p{margin:0 4px 8px;font-size:.9em}
+#rc .dt.soutien summary{background:#a8dbeb}
 /* ===== En-tête façon Étincelle : barre blanche arrondie, ombre douce ===== */
 .top{background:transparent;border-radius:0;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 4px 4px!important;margin:0 0 10px;gap:12px}
 .top img{height:62px!important;width:auto}
@@ -841,7 +842,7 @@ const RES={
 
 function SOUTIEN(kid){
   const num=function(t,n,h){return '<li><span>'+t+'</span><a href="tel:'+h+'"><b>'+n+'</b></a></li>';};
-  return '<details class="dt"><summary>Besoin d\'un soutien ?</summary><div class="sout"><p>'
+  return '<details class="dt soutien"><summary>Besoin d\'un soutien ?</summary><div class="sout"><p>'
    +(kid?'Tu n\'as pas à tout porter seul·e. Un adulte de confiance (parent, enseignant, animateur…) peut t\'écouter et t\'aider. En cas de besoin immédiat :'
         :'Vous n\'avez pas à tout porter seul·e. Un professionnel de la structure qui vous accueille (référent famille, animateur, enseignant) peut vous écouter et vous orienter. En cas de besoin immédiat :')
    +'</p><ul class="numeros">'+num('Enfant en danger ou inquiétude pour un enfant','119','119')+num('Prévention du suicide, écoute 24h/24','3114','3114')+num('Urgence médicale / urgence en Europe','15 · 112','112')+'</ul></div></details>';
@@ -965,7 +966,7 @@ const ACTIONS={
  7:"Chacun dit une chose dont il est fier cette semaine, et vous la célébrez ensemble."
 };
 function ACTIONDET(p){
-  return '<details class="act"><summary>Ma petite action</summary><div class="actb"><p>Une seule, à faire ensemble cette semaine : c\'est ce qui crée du lien dans une famille.</p><div class="fp" style="background:'+p.color+'"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
+  return '<details class="act"><summary style="background:'+p.color+'">Ma petite action</summary><div class="actb"><p>Une seule, à faire ensemble cette semaine : c\'est ce qui crée du lien dans une famille.</p><div class="fp" style="background:'+p.color+'"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
 }
 function CTA(p){
   return '<div class="fete" style="background:linear-gradient(180deg,#e9f3dc 0%,#fff 75%)"><div class="ft" style="margin-bottom:10px">Pour aller plus loin</div>'
