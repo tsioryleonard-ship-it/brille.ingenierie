@@ -320,6 +320,11 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 #rc .fp .fn{flex:1;font-weight:700;line-height:1.25;font-size:clamp(15px,4.2vw,18px)}
 #rc .fp .fs{flex:none;width:32px;height:32px;border-radius:50%;background:#f9c74f;color:#fff;display:grid;place-items:center;font-size:17px;border:2px solid #fff}
 #rc .fete p{position:relative;margin:12px 4px 0;color:#5d5463;font-size:clamp(14px,3.8vw,16px)}
+#rc .sout{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 8px 24px rgba(92,64,120,.12);margin-bottom:6px}
+#rc .sout p{font-size:clamp(14px,3.8vw,16px);margin:0 0 10px}
+.numeros{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.numeros li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#faf7fc;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.35}
+.numeros a{color:#261f2b;text-decoration:none;flex:none;background:#f8f4b8;border-radius:999px;padding:6px 14px;font-size:17px}
 /* ===== En-tête façon Étincelle : barre blanche arrondie, ombre douce ===== */
 .top{background:transparent;border-radius:0;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 4px 4px!important;margin:0 0 10px;gap:12px}
 .top img{height:62px!important;width:auto}
@@ -362,7 +367,7 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
       <div class="flower flower-hero" id="fl-hero" aria-hidden="true"></div>
       <h1 class="t">La fleur QVE</h1>
       <p>7 pétales, 14 questions, 3 minutes. L'enfant et le parent répondent, puis comparent leurs fleurs.</p>
-      <div class="choice"><button class="btn big" style="background:var(--ciel);color:#111" onclick="choose('enfant')">🌈 Je suis un enfant ou un ado<small>La fleur de mes pétales</small></button><button class="btn big" style="background:var(--orange)" onclick="choose('parent')">🏠 Je suis un parent<small>Mon regard sur mon enfant</small></button><button class="btn sec" onclick="openCompare('','')">🪞 Comparer nos deux fleurs</button></div>
+      <div class="choice"><button class="btn big" style="background:var(--ciel);color:#111" onclick="choose('enfant')">🌈 Je suis un enfant ou un ado<small>Ce que je vis, ce que je ressens</small></button><button class="btn big" style="background:var(--orange)" onclick="choose('parent')">🏠 Je suis un parent<small>Mon regard sur mon enfant</small></button><button class="btn sec" onclick="openCompare('','')">🪞 Comparer nos deux fleurs</button></div>
       <div class="install" id="install-box"><button class="btn" onclick="installApp()">📲 Installer sur mon appareil</button><div class="help" id="install-help"></div></div>
     </div>
   </div>
@@ -824,6 +829,13 @@ const RES={
     adult:"Cette fleur t'appartient : tu choisis si ton parent peut y répondre à son tour pour comparer vos regards, ou si tu préfères la garder pour toi."}
 };
 
+function SOUTIEN(kid){
+  const num=function(t,n,h){return '<li><span>'+t+'</span><a href="tel:'+h+'"><b>'+n+'</b></a></li>';};
+  return '<details class="dt"><summary>Besoin d\'un soutien ?</summary><div class="sout"><p>'
+   +(kid?'Tu n\'as pas à tout porter seul·e. Un adulte de confiance (parent, enseignant, animateur…) peut t\'écouter et t\'aider. En cas de besoin immédiat :'
+        :'Vous n\'avez pas à tout porter seul·e. Un professionnel de la structure qui vous accueille (référent famille, animateur, enseignant) peut vous écouter et vous orienter. En cas de besoin immédiat :')
+   +'</p><ul class="numeros">'+num('Enfant en danger ou inquiétude pour un enfant','119','119')+num('Prévention du suicide, écoute 24h/24','3114','3114')+num('Urgence médicale / urgence en Europe','15 · 112','112')+'</ul></div></details>';
+}
 function FETE(top,msg){
   return '<div class="fete"><div class="ft">Ce qui brille le plus</div>'+top.map(function(x){return '<div class="fp" style="background:'+x.p.color+'"><span class="fi">'+ICO(x.p)+'</span><span class="fn">'+x.p.name+'</span><span class="fs">★</span></div>';}).join('')+(msg?'<p>'+msg+'</p>':'')+'</div>';
 }
@@ -855,7 +867,7 @@ function results(){stopSpeak();
       +(PENDING_P?'<button class="btn" onclick="openCompare(\''+code+'\',\''+PENDING_P+'\')">🪞 Voir nos deux fleurs</button>':'<button class="btn" onclick="toParent(\''+code+'\')">Passer au parent →</button>')
       +'</div><p style="font-size:.9em">🔑 <b>Mon code secret.</b> '+RES[BAND].code+'</p><div class="code">'+code+'</div><div style="text-align:center"><button class="btn sec" style="padding:8px 16px;font-size:13px" onclick="copyCode(\''+code+'\')">📋 Copier mon code</button></div></div>';
     if(BAND==='t')h+=CTA(false);
-    h+='<div class="note">'+RES[BAND].note+'</div>';
+    h+=SOUTIEN(IS_E&&BAND!=='t');h+='<div class="note">'+RES[BAND].note+'</div>';
     h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Rejouer</button></div>';
   } else {
     const cc=info.code?parseCode(info.code):null;
@@ -873,7 +885,7 @@ function results(){stopSpeak();
         +('<button class="btn" onclick="toChild(\''+pcode+'\')">🌈 Faire la fleur avec mon enfant</button>')
         +'</div><div class="hint" style="text-align:center;margin-top:12px">Votre code, si vous préférez comparer plus tard ou sur un autre appareil : <b>'+pcode+'</b> <button class="btn sec" style="padding:6px 14px;font-size:12px;margin-left:6px" onclick="copyCode(\''+pcode+'\')">📋 Copier</button><br><br><button class="btn sec" style="padding:8px 16px;font-size:13px" onclick="openCompare(\'\',\''+pcode+'\')">🪞 J\'ai déjà le code de mon enfant</button></div></div>';
       h+=CTA(false);
-      h+='<div class="note">Cet aperçu est un support de réflexion ; ce n\'est pas un diagnostic. En cas d\'inquiétude, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).</div>';
+      h+=SOUTIEN(false);h+='<div class="note">Cet aperçu est un support de réflexion ; ce n\'est pas un diagnostic. En cas d\'inquiétude, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).</div>';
       h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Refaire l\'audit</button></div>';
     }
   }
@@ -922,6 +934,7 @@ function crossView(nom,E,P){
   const f=rows.filter(r=>r.k==='low'||r.k==='high').sort((a,b)=>b.ad-a.ad)[0];
   h+='<div class="box" style="background:var(--jaune)"><h3 class="t">💬 Et maintenant, on en parle ?</h3>'+(f?'<p>Le plus grand écart : '+ICO(f.p,'ti')+' <b>'+f.p.name+'</b>. Une question pour commencer :</p><div class="xq">💬 « '+CROSS_Q[f.i]+' »</div>':'<p>Choisissez le pétale qui brille le plus et racontez-vous ce qui marche si bien.</p>')+'</div>';
   h+=CTA(false);
+  h+=SOUTIEN(false);
   h+='<div class="note">Un écart n\'est pas une erreur : chacun voit une partie de la même réalité. Cet outil est un support de dialogue, pas un diagnostic. Si votre enfant exprime une souffrance importante, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).</div>';
   return h;
 }
