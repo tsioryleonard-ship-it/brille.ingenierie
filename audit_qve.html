@@ -271,7 +271,10 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .agebtn b{font-size:14px;font-weight:700}
 .agebtn small{font-size:12px;color:var(--gris);font-weight:600}
 .agebtn:hover{transform:translateY(-2px)}
-.agebtn.sel{border-color:var(--orange);background:rgba(244,159,76,.12);transform:translateY(-2px)}
+
+.agebtn[data-v="0-2"]{--ac:#f2d54a}.agebtn[data-v="3-5"]{--ac:#f49f4c}.agebtn[data-v="6-12"]{--ac:#a4c2e7}.agebtn[data-v="13-18"]{--ac:#b8aed7}
+.agebtn{border-color:color-mix(in srgb,var(--ac) 45%,#fff);background:color-mix(in srgb,var(--ac) 14%,#fff)}
+.agebtn.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 34%,#fff);box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 45%,transparent);transform:translateY(-2px)}
 .dt{margin:14px 0}
 .dt summary{cursor:pointer;font-weight:700;font-size:15px;padding:14px 18px;background:#fff;border-radius:18px;box-shadow:0 2px 14px rgba(0,0,0,.06);list-style:none;text-align:center}
 .dt summary::-webkit-details-marker{display:none}
@@ -324,6 +327,8 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 #rc .fete.many .fp .fi .pi{width:32px;height:32px}
 #rc .fete.many .fp .fn{flex:none;font-size:13px;line-height:1.2}
 #rc .fete.many .fp .fs{display:none}
+#rc .fp .fn small{display:block;font-weight:400;font-size:.82em;margin-top:2px;color:#5d5463}
+#rc .fete.many .fp .fn small{font-size:11.5px;line-height:1.25}
 #rc .fp .fs{flex:none;width:32px;height:32px;border-radius:50%;background:#f9c74f;color:#fff;display:grid;place-items:center;font-size:17px;border:2px solid #fff}
 #rc .fete p{position:relative;margin:12px 4px 0;color:#5d5463;font-size:clamp(14px,3.8vw,16px)}
 #rc .sout{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 8px 24px rgba(92,64,120,.12);margin-bottom:6px}
@@ -376,7 +381,15 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 #rc .code{border:1px solid #e4dcec;background:#faf7fc}
 #rc .xrow{box-shadow:0 8px 24px rgba(92,64,120,.12);border-radius:26px}
 </style>
-</head>
+<style>
+.tag.intro{display:block!important;margin:8px auto 10px!important;font-size:1.35rem!important;text-align:center;font-family:'Quicksand',sans-serif;line-height:1.15;letter-spacing:0;text-transform:none;font-weight:700}
+.tag.intro .tw{display:inline-block;white-space:nowrap}
+.tag.intro b{display:inline-block;font-weight:700;font-family:'Quicksand',sans-serif;color:var(--c);-webkit-text-stroke:.022em #2E2A2A;paint-order:stroke fill;text-shadow:.015em .025em 0 rgba(46,42,42,.55)}
+.tag.intro .t2{display:block;margin-top:6px;font-family:'Quicksand',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:0;color:#000}
+.intro-p .num{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:1.9em;padding:0 .35em;border-radius:999px;font-weight:700;color:#261f2b;margin:0 .1em;line-height:1;vertical-align:middle;box-sizing:border-box}
+.intro-p{text-align:center!important;hyphens:none!important;text-wrap:balance;font-size:clamp(14px,3.9vw,17px)!important;line-height:1.7}
+.intro-p .l2{display:block;white-space:nowrap}
+</style></head>
 <body>
 <div class="deco" id="deco"></div>
 <div class="wrap">
@@ -389,8 +402,8 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
   <div class="page active" id="p-home">
     <div class="hero">
       <div class="flower flower-hero" id="fl-hero" aria-hidden="true"></div>
-      <h1 class="t">La fleur QVE</h1>
-      <p>7 pétales, 14 questions, 3 minutes. L'enfant et le parent répondent, puis comparent leurs fleurs.</p>
+      
+      <p class="intro-p"><span class="num" style="background:#f5abaf">7</span> pétales, <span class="num" style="background:#a4c2e7">14</span> questions, <span class="num" style="background:#cbe1b6">3</span> minutes.<span class="l2">L'enfant et le parent répondent, puis comparent leurs fleurs.</span></p>
       <div class="choice"><button class="btn big" style="background:var(--ciel);color:#111" onclick="choose('enfant')">🌈 Je suis un enfant ou un ado<small>Ce que je vis, ce que je ressens</small></button><button class="btn big" style="background:var(--orange)" onclick="choose('parent')">🏠 Je suis un parent<small>Mon regard sur mon enfant</small></button><button class="btn sec" onclick="openCompare('','')">🪞 Comparer nos deux fleurs</button></div>
       <div class="install" id="install-box"><button class="btn" onclick="installApp()">📲 Installer sur mon appareil</button><div class="help" id="install-help"></div></div>
     </div>
@@ -868,8 +881,13 @@ function BLOOM(top,all,kid){
   if(all)return '<div class="fete"><div class="ft">Toute la fleur brille</div><p>'+(kid?'Tous tes pétales sont en pleine floraison. Tu peux être fier·ère et le fêter avec ton parent !':'Les 7 pétales sont en pleine floraison. Profitez-en pour le fêter ensemble !')+'</p></div>';
   return top.length?FETE(top,''):'';
 }
+const BRAVO_E=["Bravo, tu sais bien t'organiser !","Bravo, tu sais dire ce que tu ressens !","Bravo, tu aimes apprendre !","Bravo, tu prends soin de tes liens !","Bravo, tu oses dire ce que tu penses !","Bravo, tu prends soin de toi !","Bravo, tu sais ce qui te rend fier·ère !"];
+const BRAVO_A=["Bien joué : tu t'organises avec autonomie.","Bien joué : tu sais composer avec tes émotions.","Bien joué : tu donnes du sens à ce que tu apprends.","Bien joué : tu entretiens des liens solides.","Bien joué : tu fais entendre ta voix.","Bien joué : tu sais te ménager et te ressourcer.","Bien joué : tu t'affirmes et tu brilles."];
+const BRAVO_PE=["Bravo, tu fais déjà plein de choses tout seul·e !","Bravo, tu sais dire ce que tu ressens !","Bravo, tu aimes découvrir plein de choses !","Bravo, tu aimes jouer et parler avec les autres !","Bravo, tu sais dire ce que tu veux !","Bravo, tu aimes bouger et te reposer !","Bravo, tu sais ce que tu aimes faire !"];
+const BRAVO_P=["Votre enfant gagne en autonomie : bravo à vous deux !","Votre enfant exprime ce qu'il ressent : belle étape !","Votre enfant est curieux et aime apprendre : bravo !","Votre enfant a de beaux liens autour de lui : bravo !","Votre enfant se sent écouté et ose s'exprimer : bravo !","Votre enfant prend soin de son équilibre : bravo à vous !","Votre enfant a de quoi être fier : célébrez-le !"];
+function bravo(i){const m=!IS_E||BAND==='t'?BRAVO_P:BAND==='a'?BRAVO_A:BAND==='p'?BRAVO_PE:BRAVO_E;return m[i];}
 function FETE(top,msg){
-  return '<div class="fete'+(top.length>2?' many':'')+'"><div class="ft">Ce qui brille le plus</div>'+(top.length>2?'<div class="fgrid">':'')+top.map(function(x){return '<div class="fp" style="background:color-mix(in srgb,'+x.p.color+' 38%,#fff)"><span class="fi">'+ICO(x.p)+'</span><span class="fn">'+x.p.name+'</span><span class="fs">★</span></div>';}).join('')+(top.length>2?'</div>':'')+(msg?'<p>'+msg+'</p>':'')+'</div>';
+  return '<div class="fete'+(top.length>2?' many':'')+'"><div class="ft">Ce qui brille le plus</div>'+(top.length>2?'<div class="fgrid">':'')+top.map(function(x){return '<div class="fp" style="background:color-mix(in srgb,'+x.p.color+' 38%,#fff)"><span class="fi">'+ICO(x.p)+'</span><span class="fn">'+x.p.name+'<small>'+bravo(x.p.id-1)+'</small>'+'</span><span class="fs">★</span></div>';}).join('')+(top.length>2?'</div>':'')+(msg?'<p>'+msg+'</p>':'')+'</div>';
 }
 function ico2(list){return list.map(function(x){return ICO(x.p,'ti')+' <b>'+x.p.name+'</b>';}).join('<br>');}
 
@@ -966,29 +984,29 @@ function crossView(nom,E,P){
 }
 
 const TEASE_P=[
-"Votre enfant a besoin de repères et vous de souffler : construire ensemble quelques habitudes vous aide tous les deux.",
-"Vous n'avez pas à tout deviner : mettre des mots sur les émotions, ça s'apprend à deux, à son rythme.",
-"Votre enfant se sent plus sûr de lui quand vous êtes curieux avec lui, et vous n'avez pas besoin d'être expert.",
-"Un petit moment rien qu'à vous, même court, rassure votre enfant et vous rapproche tous les deux.",
-"Votre enfant a besoin d'être écouté, et vous de règles qui tiennent : en parler ensemble soulage chacun.",
-"Votre enfant a besoin d'énergie et de repos, vous aussi : prendre soin de vos rythmes profite à toute la famille.",
-"Votre enfant grandit quand il se sent vu, et vous aussi quand vous voyez ce qu'il réussit."];
+"Votre enfant peut s'organiser à sa façon : votre rôle est de l'encourager et de rester disponible.",
+"Il peut exprimer ses émotions à qui il veut, à sa manière. Être là pour l'écouter, c'est lui montrer qu'il peut compter sur vous.",
+"Votre enfant peut apprendre seul, avec d'autres ou avec vous : encouragez sa curiosité et laissez-lui le choix.",
+"Votre enfant choisit ses liens : vous pouvez l'encourager à s'entourer de personnes bienveillantes.",
+"Votre enfant a le droit de s'exprimer : écoutez-le, expliquez vos règles et laissez-lui une vraie place.",
+"Votre enfant sait souvent ce qui lui fait du bien : laissez-le choisir, et rappelez-lui que vous êtes là.",
+"Votre enfant peut briller à sa façon : remarquez ce dont il est fier, sans lui imposer vos attentes."];
 const TEASE_K=[
-"Toi et ton parent, vous pouvez trouver ensemble des habitudes qui rendent les journées plus faciles.",
-"Ce que tu ressens compte, et ton parent a envie de t'entendre. Vous pouvez en parler ensemble.",
-"Tu n'as pas à tout savoir tout seul : apprendre ensemble, c'est plus agréable pour vous deux.",
-"Ton parent tient à toi : un moment à deux, c'est bon pour toi comme pour lui.",
-"Tu as le droit de dire ce que tu penses, et ton parent peut t'expliquer ses règles. Vous pouvez en parler.",
-"Bouger, se reposer, jouer : toi et ton parent, vous pouvez choisir ensemble ce qui vous fait du bien.",
-"Ce dont tu es fier compte pour ton parent aussi. Vous pouvez le fêter ensemble."];
+"Tu peux t'organiser à ta façon, seul·e ou avec l'aide d'une personne en qui tu as confiance.",
+"Ce que tu ressens compte. Tu peux le dire à la personne de ton choix, ou le dessiner ou l'écrire.",
+"Tu peux apprendre à ton rythme : seul·e, avec un copain ou une copine, ou avec un adulte que tu aimes bien.",
+"Tu peux choisir avec qui passer du temps et à qui parler : un ami, un proche, un adulte de confiance.",
+"Tu as le droit de dire ce que tu penses, à la personne de ton choix. Tu peux aussi demander de l'aide si tu en as besoin.",
+"Tu sais ce qui te fait du bien : tu peux bouger, te reposer ou jouer, seul·e ou avec d'autres.",
+"Tu peux choisir ce que tu aimes faire et le partager avec qui tu veux."];
 const TEASE_A=[
-"C'est à toi de choisir comment t'organiser. Teste une routine qui te ressemble : ton parent est là pour t'appuyer, pas pour décider à ta place.",
-"Tu peux prendre les devants : mettre des mots sur ce que tu ressens, c'est une force. Ton parent est là si tu as envie d'en parler.",
-"Tu peux choisir ce qui compte pour toi dans tes études et tes envies. Ton parent est là pour t'encourager et t'aider à y voir plus clair.",
-"Tu peux faire le premier pas vers les personnes qui comptent pour toi. Ton parent est là pour t'écouter, sans te juger.",
-"Tu as le droit de dire ce que tu penses et de proposer tes idées. Ton parent est là pour t'entendre et en discuter avec toi.",
-"Tu connais mieux que personne ce qui te fait du bien : à toi de décider comment bouger, te reposer et te détendre. Ton parent est là en soutien.",
-"Tu peux choisir ce dont tu es fier·ère et te lancer dans ce qui te passionne. Ton parent est là pour croire en toi et te soutenir."];
+"C'est à toi de choisir ta façon de t'organiser : seul·e, avec des amis ou en t'appuyant sur un adulte, comme tu veux.",
+"Mettre des mots sur ce que tu ressens est une force. Tu peux le faire seul·e (écrire, créer) ou avec les personnes de ton choix.",
+"Tu peux choisir ce qui compte pour toi et avancer seul·e, avec des amis ou avec l'aide d'un adulte.",
+"Tu peux faire le premier pas vers les personnes qui comptent pour toi : amis, proches ou adultes de confiance.",
+"Tu as le droit de dire ce que tu penses et de proposer tes idées, à qui tu veux. Tu peux aussi t'appuyer sur un adulte de confiance.",
+"Tu connais mieux que personne ce qui te fait du bien : à toi de décider comment bouger, te reposer et te détendre, seul·e ou avec d'autres.",
+"Tu peux choisir ce dont tu es fier·ère et te lancer dans ce qui te passionne, avec les personnes qui te soutiennent."];
 function TEASE(x,kid,act){
   const p=x.p;
   return '<div class="box" style="background:'+p.color+'"><h3 class="t">💧 '+(kid?'Un pétale a envie d\'être arrosé':'Le pétale à arroser en premier')+'</h3><p style="font-size:1.15em">'+ICO(p,'ti')+' <b>'+p.name+'</b></p>'
@@ -996,16 +1014,16 @@ function TEASE(x,kid,act){
 }
 
 const ACTIONS={
- 1:"Choisissez ensemble un petit rituel du quotidien (ranger, préparer le sac, le coucher) et décidez qui fait quoi.",
- 2:"Ce soir, chacun dit une émotion de sa journée et ce qui l'a aidé. On écoute, sans chercher à corriger.",
- 3:"Demandez-lui de vous apprendre quelque chose qu'il aime ou qu'il a découvert cette semaine.",
- 4:"Prenez dix minutes rien qu'à deux, sans écran, pour un jeu ou une discussion choisis par lui.",
- 5:"Choisissez ensemble une règle de la maison : pourquoi elle existe, et ce que chacun en pense.",
- 6:"Prévoyez ensemble un temps pour bouger ou se reposer cette semaine, choisi par l'enfant.",
- 7:"Chacun dit une chose dont il est fier cette semaine, et vous la célébrez ensemble."
+ 1:"Proposez à votre enfant de choisir son petit rituel du quotidien (ranger, préparer le sac, le coucher), seul ou avec votre aide, comme il préfère.",
+ 2:"Laissez-lui des moyens de dire ce qu'il ressent, à vous ou à une autre personne de confiance, en parlant, en dessinant ou en écrivant. Vous écoutez, sans chercher à corriger.",
+ 3:"Proposez-lui d'explorer ce qui l'intéresse à sa façon : seul, avec des copains ou avec vous, s'il en a envie.",
+ 4:"Rendez-vous disponible pour dix minutes sans écran, si votre enfant le souhaite, avec le jeu ou la discussion qu'il choisit.",
+ 5:"Demandez-lui ce qu'il pense d'une règle de la maison, expliquez pourquoi elle existe, et écoutez son avis.",
+ 6:"Laissez-le choisir comment bouger ou se reposer cette semaine, seul ou avec d'autres, et soutenez son choix.",
+ 7:"Invitez-le à dire ou à montrer ce dont il est fier cette semaine, à la personne de son choix, et accueillez-le avec enthousiasme."
 };
 function ACTIONDET(p){
-  return '<details class="act"><summary style="background:color-mix(in srgb,'+p.color+' 38%,#fff)">Ma petite action</summary><div class="actb"><p>Une seule, à faire ensemble cette semaine : c\'est ce qui crée du lien dans une famille.</p><div class="fp" style="background:color-mix(in srgb,'+p.color+' 38%,#fff)"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
+  return '<details class="act"><summary style="background:color-mix(in srgb,'+p.color+' 38%,#fff)">Ma petite action</summary><div class="actb"><p>Une seule idée à tester cette semaine : laissez votre enfant choisir sa façon de faire, vous restez là en soutien.</p><div class="fp" style="background:color-mix(in srgb,'+p.color+' 38%,#fff)"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
 }
 function CTA(p){
   return '<div class="fete" style="background:linear-gradient(180deg,#e9f3dc 0%,#fff 75%)"><div class="ft" style="margin-bottom:10px">Pour aller plus loin</div>'
@@ -1025,6 +1043,8 @@ function restart(){stopSpeak();sfx('back');ans={};cur=0;PENDING_P='';go('p-home'
 t.setAttribute('aria-label',full);
 const big=parts[0].toUpperCase();
 t.innerHTML='<span class="t1">'+big.split(' ').map(function(w){return '<span class="tw">'+[...w].map(function(l){return '<b aria-hidden="true" style="--c:'+cols[k++%6]+'">'+l+'</b>';}).join('')+'</span>';}).join(' ')+'</span>'+(parts[1]?'<span class="t2">'+parts[1]+'</span>':'');})();
+
+(function(){var t=document.querySelector('.top .tag'),f=document.querySelector('#p-home .hero .flower-hero');if(t&&f){t.classList.add('intro');f.parentNode.insertBefore(t,f.nextSibling);}})();
 </script>
 </body>
 </html>
