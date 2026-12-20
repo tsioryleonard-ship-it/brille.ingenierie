@@ -955,10 +955,26 @@ function crossView(nom,E,P){
   return h;
 }
 
+const TEASE_P=[
+"Votre enfant a besoin de repères et vous de souffler : construire ensemble quelques habitudes vous aide tous les deux.",
+"Vous n'avez pas à tout deviner : mettre des mots sur les émotions, ça s'apprend à deux, à son rythme.",
+"Votre enfant se sent plus sûr de lui quand vous êtes curieux avec lui, et vous n'avez pas besoin d'être expert.",
+"Un petit moment rien qu'à vous, même court, rassure votre enfant et vous rapproche tous les deux.",
+"Votre enfant a besoin d'être écouté, et vous de règles qui tiennent : en parler ensemble soulage chacun.",
+"Votre enfant a besoin d'énergie et de repos, vous aussi : prendre soin de vos rythmes profite à toute la famille.",
+"Votre enfant grandit quand il se sent vu, et vous aussi quand vous voyez ce qu'il réussit."];
+const TEASE_K=[
+"Toi et ton parent, vous pouvez trouver ensemble des habitudes qui rendent les journées plus faciles.",
+"Ce que tu ressens compte, et ton parent a envie de t'entendre. Vous pouvez en parler ensemble.",
+"Tu n'as pas à tout savoir tout seul : apprendre ensemble, c'est plus agréable pour vous deux.",
+"Ton parent tient à toi : un moment à deux, c'est bon pour toi comme pour lui.",
+"Tu as le droit de dire ce que tu penses, et ton parent peut t'expliquer ses règles. Vous pouvez en parler.",
+"Bouger, se reposer, jouer : toi et ton parent, vous pouvez choisir ensemble ce qui vous fait du bien.",
+"Ce dont tu es fier compte pour ton parent aussi. Vous pouvez le fêter ensemble."];
 function TEASE(x,kid,act){
   const p=x.p;
   return '<div class="box" style="background:'+p.color+'"><h3 class="t">💧 '+(kid?'Un pétale a envie d\'être arrosé':'Le pétale à arroser en premier')+'</h3><p style="font-size:1.15em">'+ICO(p,'ti')+' <b>'+p.name+'</b></p>'
-   +'<p style="margin-top:8px">'+(kid?'C\'est celui dont tu peux parler avec un adulte de confiance.':'Ce n\'est pas un défaut : c\'est là que votre famille a besoin de créer du lien.')+'</p>'+((!kid||act)?ACTIONDET(p):'')+'</div>';
+   +'<p style="margin-top:8px">'+(kid?TEASE_K[p.id-1]:TEASE_P[p.id-1])+'</p>'+((!kid||act)?ACTIONDET(p):'')+'</div>';
 }
 
 const ACTIONS={
