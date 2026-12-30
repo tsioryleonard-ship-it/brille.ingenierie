@@ -465,7 +465,8 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .tease p+p{margin-top:5px!important}
 .tease .act{margin-top:8px!important}
 .backarrow{width:52px;height:52px;border-radius:50%;border:2px solid #e8e8e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
-#qnav{justify-content:flex-start;gap:12px}
+#qnav{justify-content:space-between;gap:12px}
+.backarrow.ghost{visibility:hidden;border:0}
 </style></head>
 <body>
 <div class="deco" id="deco"></div>
@@ -830,8 +831,8 @@ function render(){
         return '<div class="pblock'+(DIR?' sl-'+DIR:'')+'" style="--c:'+p.color+'"><div class="phead" style="background:'+p.color+'"><div class="pico">'+ICO(p)+'</div><div><div class="pnum">Pétale '+(pi+1)+' sur 7</div><h2 class="t">'+p.name+'</h2><small>'+p.sub+'</small></div></div>'
         +QP(pi).map((q,qi)=>'<div class="qcard '+(a[qi]?'ok':'')+'" id="qc'+pi+'_'+qi+'"><div class="qrow"><div class="qtext">'+esc(q)+'</div><button class="lq" onclick="speakQ('+pi+','+qi+')" aria-label="Écouter la question">🔊</button></div><div class="scale">'
           +SC_P.map(s=>'<button class="so '+(a[qi]===s.v?'sel':'')+'" onclick="pick('+pi+','+qi+','+s.v+',this)"><span class="e">'+s.e+'</span><span class="l">'+s.l+'</span></button>').join('')+'</div></div>').join('')+'</div>';
-      }).join('')+'<p class="swipehint">'+(cur===0?'Glisse vers la gauche pour passer au pétale suivant →':cur===GROUPS.length-1?'← Glisse vers la droite pour revenir':'← Glisse pour changer de pétale →')+'</p>';
-    nav.innerHTML=(cur>0?'<button class="backarrow" onclick="prev()" aria-label="Retour au pétale précédent"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'')+(cur===GROUPS.length-1?'<button class="btn" style="flex:1" onclick="next()">🌸 Voir la fleur</button>':'');
+      }).join('');
+    nav.innerHTML=(cur>0?'<button class="backarrow" onclick="prev()" aria-label="Pétale précédent"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'<span class="backarrow ghost"></span>')+(cur===GROUPS.length-1?'<button class="btn" style="flex:1" onclick="next()">🌸 Voir la fleur</button>':'<button class="backarrow" onclick="next()" aria-label="Pétale suivant"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
     if(AUTO)setTimeout(readPage,500);
   }
 }
@@ -1138,10 +1139,6 @@ t.innerHTML='<span class="t1">'+big.split(' ').map(function(w){return '<span cla
 
 (function(){var t=document.querySelector('.top .tag'),f=document.querySelector('#p-home .hero .flower-hero');if(t&&f){t.classList.add('intro');f.parentNode.insertBefore(t,f.nextSibling);}})();
 
-(function(){var x0=0,y0=0,t0=0;var pq=document.getElementById('p-q');if(!pq)return;
-pq.addEventListener('touchstart',function(e){if(IS_E)return;var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();},{passive:true});
-pq.addEventListener('touchend',function(e){if(IS_E||!pq.classList.contains('active'))return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy)&&Date.now()-t0<900){if(dx<0)next();else prev();}},{passive:true});})();
 </script>
 </body>
 </html>
