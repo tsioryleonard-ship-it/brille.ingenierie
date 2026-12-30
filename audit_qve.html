@@ -163,7 +163,9 @@ strong,b{font-weight:600;}
 .legend span.d{width:10px;height:10px;border-radius:50%;display:inline-block;}
 .duo{display:flex;gap:10px;margin:8px 0 14px}
 .duo>div{flex:1;text-align:center;font-size:13px;font-weight:700}
-.duo .flower{width:100%;margin:0 auto 4px}
+.duo .flower{width:100%;margin:0 auto 6px}
+.pill{display:inline-block;font-weight:700;font-size:14px;padding:5px 20px;border-radius:99px;color:#261f2b}.pill.pe{background:#a8dbeb}.pill.pp{background:#b8aed7}
+.cmplg{text-align:center!important;font-weight:700;font-size:13px;color:#5d5463;margin:4px 0 6px}
 .xrow{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
 .xrow .bar{margin-top:8px}
 .xtag{display:inline-block;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;margin:8px 0 2px}
@@ -410,6 +412,19 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .qbig .qt{font-size:clamp(20px,5.6vw,30px)!important;line-height:1.4!important;text-wrap:balance;margin:12px 2px 18px!important}
 .qtext{text-wrap:pretty}
 .pblock .qtext{text-wrap:pretty}
+
+@keyframes slL{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes slR{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.pblock.sl-l{animation:slL .3s ease both}.pblock.sl-r{animation:slR .3s ease both}
+#p-q{touch-action:pan-y}
+.swipehint{text-align:center;font-size:13px;font-weight:600;color:var(--gris);margin:6px 0 0}
+#snd{width:30px!important;height:30px!important;font-size:13px!important;padding:0;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.deco{display:none!important}
+.whorow{display:flex;gap:12px;width:100%}
+#p-home .btn.wbtn,.btn.wbtn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center!important;padding:16px 8px;font-size:clamp(16px,4.6vw,20px)}
+.wbtn .wico{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.wbtn .wt{font-weight:700;line-height:1.2}
+.wbtn small{margin-top:0!important}
 </style></head>
 <body>
 <div class="deco" id="deco"></div>
@@ -425,7 +440,7 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
       <div class="flower flower-hero" id="fl-hero" aria-hidden="true"></div>
       
       <p class="intro-p"><span class="num" style="background:#f5abaf">7</span> pétales, <span class="num" style="background:#a4c2e7">14</span> questions, <span class="num" style="background:#cbe1b6">3</span> minutes.<span class="l2">L'enfant et le parent répondent, puis comparent leurs fleurs.</span></p>
-      <div class="choice"><button class="btn big" style="background:var(--ciel);color:#111" onclick="choose('enfant')">🌈 Je suis un enfant ou un ado<small>Ce que je vis, ce que je ressens</small></button><button class="btn big" style="background:var(--orange)" onclick="choose('parent')">🏠 Je suis un parent<small>Mon regard sur mon enfant</small></button><button class="btn sec" onclick="openCompare('','')">🪞 Comparer nos deux fleurs</button></div>
+      <div class="choice"><div class="whorow"><button class="btn big wbtn" style="background:var(--ciel);color:#111" onclick="choose('enfant')"><span class="wico"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#f8f4b8" stroke="#261f2b" stroke-width="2"/><circle cx="14.5" cy="17" r="1.8" fill="#261f2b"/><circle cx="25.5" cy="17" r="1.8" fill="#261f2b"/><path d="M12.5 23.5 Q20 31 27.5 23.5" fill="none" stroke="#261f2b" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="wt">Enfant ou ado</span><small>Ce que je vis</small></button><button class="btn big wbtn" style="background:var(--orange)" onclick="choose('parent')"><span class="wico"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M6 20 L20 8 L34 20" fill="none" stroke="#261f2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 18 V32 H30 V18" fill="#fff" stroke="#261f2b" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 28.5 C14 24.5 15 20 18 20 C19.3 20 20 21 20 21 C20 21 20.7 20 22 20 C25 20 26 24.5 20 28.5Z" fill="#f5abaf"/></svg></span><span class="wt">Parent</span><small>Mon regard</small></button></div><button class="btn sec" onclick="openCompare('','')">🪞 Comparer nos deux fleurs</button></div>
       <div class="install" id="install-box"><button class="btn" onclick="installApp()">📲 Installer sur mon appareil</button><div class="help" id="install-help"></div></div>
     </div>
   </div>
@@ -725,7 +740,7 @@ window.addEventListener('load',function(){
 /* ---------- INIT ---------- */
 (function init(){
   const d=document.getElementById('deco');const cols=['#b8aed7','#a4c2e7','#f8f4b8','#cbe1b6','#ebc6e0','#f5abaf','#f49f4c'];
-  for(let i=0;i<14;i++){const e=document.createElement('i');const w=16+Math.random()*16;e.style.cssText='width:'+w+'px;height:'+(w*1.5)+'px;background:'+cols[i%cols.length]+';left:'+(2+Math.random()*94)+'%;--dur:'+(18+Math.random()*14)+'s;--sx:'+(20+Math.random()*40)+'px;--r0:'+Math.round(Math.random()*360)+'deg;animation-delay:'+(-Math.random()*30)+'s;';d.appendChild(e);}
+  /* pétales qui tombent retirés */
   document.getElementById('fl-hero').innerHTML=flower(PETALS.map(()=>1),{anim:true});
 })();
 
@@ -746,7 +761,8 @@ function start(){
 
 function miniStates(){return PETALS.map((p,i)=>{const n=Object.keys(ans[p.id]||{}).length;const t=(IS_E?QE(i):QP(i)).length;return n===0?null:n/t;});}
 
-const GROUPS=[[0,1,2],[3,4],[5,6]];
+const GROUPS=[[0],[1],[2],[3],[4],[5],[6]];
+let DIR='';
 let PENDING_P='';
 function answeredPct(){let n=0,t=0;PETALS.forEach(function(p,i){n+=Object.keys(ans[p.id]||{}).length;t+=(IS_E?QE(i):QP(i)).length;});return t?Math.round(n/t*100):0;}
 function setProg(pct){document.getElementById('pf').style.width=pct+'%';document.getElementById('pp').textContent=pct+'%';}
@@ -767,13 +783,13 @@ function render(){
     if(AUTO)setTimeout(()=>speak(q),450);
   } else {
     const g=GROUPS[cur];
-    document.getElementById('pt').textContent='Page '+(cur+1)+' sur '+GROUPS.length;
+    document.getElementById('pt').textContent='Pétale '+(cur+1)+' sur '+GROUPS.length;
     qc.innerHTML='<div class="audio-bar"><button class="btn sec" onclick="readPage()">🔊 Écouter les questions</button><button class="btn sec stop" onclick="stopSpeak()" aria-label="Arrêter la lecture">⏹</button></div>'
       +g.map(function(pi){const p=PETALS[pi],a=ans[p.id]||{};
-        return '<div class="pblock" style="--c:'+p.color+'"><div class="phead" style="background:'+p.color+'"><div class="pico">'+ICO(p)+'</div><div><div class="pnum">Pétale '+(pi+1)+' sur 7</div><h2 class="t">'+p.name+'</h2><small>'+p.sub+'</small></div></div>'
+        return '<div class="pblock'+(DIR?' sl-'+DIR:'')+'" style="--c:'+p.color+'"><div class="phead" style="background:'+p.color+'"><div class="pico">'+ICO(p)+'</div><div><div class="pnum">Pétale '+(pi+1)+' sur 7</div><h2 class="t">'+p.name+'</h2><small>'+p.sub+'</small></div></div>'
         +QP(pi).map((q,qi)=>'<div class="qcard '+(a[qi]?'ok':'')+'" id="qc'+pi+'_'+qi+'"><div class="qrow"><div class="qtext">'+esc(q)+'</div><button class="lq" onclick="speakQ('+pi+','+qi+')" aria-label="Écouter la question">🔊</button></div><div class="scale">'
           +SC_P.map(s=>'<button class="so '+(a[qi]===s.v?'sel':'')+'" onclick="pick('+pi+','+qi+','+s.v+',this)"><span class="e">'+s.e+'</span><span class="l">'+s.l+'</span></button>').join('')+'</div></div>').join('')+'</div>';
-      }).join('');
+      }).join('')+'<p class="swipehint">← Glisse pour changer de pétale →</p>';
     nav.innerHTML='<button class="btn sec" onclick="prev()" '+(cur===0?'style="visibility:hidden"':'')+'>← Précédent</button><button class="btn" onclick="next()">'+(cur===GROUPS.length-1?'🌸 Voir la fleur':'Suivant →')+'</button>';
     if(AUTO)setTimeout(readPage,500);
   }
@@ -794,11 +810,11 @@ function pick(pi,qi,v,btn){
     setProg(answeredPct());
   }
 }
-function prev(){if(cur>0){sfx('back');cur--;render();window.scrollTo(0,0);}}
+function prev(){if(cur>0){sfx('back');DIR='r';cur--;render();window.scrollTo(0,0);}}
 function next(){
   const ok=GROUPS[cur].every(function(pi){return Object.keys(ans[PETALS[pi].id]||{}).length>=QP(pi).length;});
   if(!ok){toast('⚠️ Merci de répondre à toutes les questions');return;}
-  if(cur<GROUPS.length-1){sfx('whoosh');cur++;render();window.scrollTo(0,0);}else results();
+  if(cur<GROUPS.length-1){sfx('whoosh');DIR='l';cur++;render();window.scrollTo(0,0);}else results();
 }
 function readPage(){
   const g=GROUPS[cur],list=['Répondez de 1, pas du tout, à 5, toujours.'];
@@ -985,6 +1001,16 @@ function toChild(pcode){
   setAge(age);
 }
 
+function flowerCmp(vals,diff){
+  const lv=function(v){return v<34?1:v<67?3:5;},SZ={1:0.58,3:0.82,5:1.06};
+  let s='';
+  FL.petals.forEach(function(p,i){
+    const sc=SZ[lv(vals[i])]*0.9,d=diff[i];
+    s+='<img class="pt" alt="" src="'+p.src+'" style="left:'+p.l+'%;top:'+p.t+'%;width:'+p.w+'%;height:'+p.h+'%;transform-origin:'+p.ox+'% '+p.oy+'%;transform:scale('+sc+');opacity:'+(d?1:0.26)+';filter:'+(d?'none':'grayscale(1)')+'">';
+  });
+  const c=FL.center;
+  return s+'<img class="ct" alt="" src="'+c.src+'" style="left:'+c.l+'%;top:'+c.t+'%;width:'+c.w+'%;height:'+c.h+'%">';
+}
 function crossView(nom,E,P){
   const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
   const rows=PETALS.map(function(p,i){
@@ -997,7 +1023,9 @@ function crossView(nom,E,P){
   const nd=rows.filter(r=>r.k==='low'||r.k==='high').length;
   const msg=nd===0?"Vos regards sont proches sur les 7 pétales. Belle complicité !":nd+" pétale"+(nd>1?"s":"")+" où vos regards diffèrent. Prenez le temps de le remarquer, sans chercher qui a raison.";
   let h='<div class="rhero"><h2 class="t">🪞 Nos deux fleurs</h2><p>'+msg+'</p></div>';
-  h+='<div class="duo"><div><div class="flower" aria-hidden="true">'+flower(E.map(v=>v/100),{anim:true})+'</div>🌈 L\'enfant</div><div><div class="flower" aria-hidden="true">'+flower(P.map(v=>v/100),{anim:true})+'</div>🏠 Le parent</div></div>';
+  const DF=rows.map(function(r){return r.k==='low'||r.k==='high';});
+  h+='<div class="duo"><div><div class="flower" aria-hidden="true">'+flowerCmp(E,DF)+'</div><span class="pill pe">Enfant</span></div><div><div class="flower" aria-hidden="true">'+flowerCmp(P,DF)+'</div><span class="pill pp">Parent</span></div></div>';
+  h+='<p class="cmplg">'+(nd?'Pétales en couleur : à en parler ensemble. Pétales grisés : vos regards se rejoignent.':'Vos regards se rejoignent sur tous les pétales.')+'</p>';
   h+='<h3 class="t" style="font-size:22px;margin:18px 0 10px">👀 Pétale par pétale</h3><div class="xgrid">'+rows.map(r=>crossRow(r,false)).join('')+'</div>';
   const f=rows.filter(r=>r.k==='low'||r.k==='high').sort((a,b)=>b.ad-a.ad)[0];
   h+='<div class="box" style="background:var(--jaune)"><h3 class="t">💬 Et maintenant, on en parle ?</h3>'+(f?'<p>Le plus grand écart : '+ICO(f.p,'ti')+' <b>'+f.p.name+'</b>. Une question pour commencer :</p><div class="xq">💬 « '+CROSS_Q[f.i]+' »</div>'+ACTIONDET(f.p):'<p>Choisissez le pétale qui brille le plus et racontez-vous ce qui marche si bien.</p>')+'</div>';
@@ -1067,6 +1095,11 @@ const big=parts[0].toUpperCase();
 t.innerHTML='<span class="t1">'+big.split(' ').map(function(w){return '<span class="tw">'+[...w].map(function(l){return '<b aria-hidden="true" style="--c:'+cols[k++%6]+'">'+l+'</b>';}).join('')+'</span>';}).join(' ')+'</span>'+(parts[1]?'<span class="t2">'+parts[1]+'</span>':'');})();
 
 (function(){var t=document.querySelector('.top .tag'),f=document.querySelector('#p-home .hero .flower-hero');if(t&&f){t.classList.add('intro');f.parentNode.insertBefore(t,f.nextSibling);}})();
+
+(function(){var x0=0,y0=0,t0=0;var pq=document.getElementById('p-q');if(!pq)return;
+pq.addEventListener('touchstart',function(e){if(IS_E)return;var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();},{passive:true});
+pq.addEventListener('touchend',function(e){if(IS_E||!pq.classList.contains('active'))return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy)&&Date.now()-t0<900){if(dx<0)next();else prev();}},{passive:true});})();
 </script>
 </body>
 </html>
