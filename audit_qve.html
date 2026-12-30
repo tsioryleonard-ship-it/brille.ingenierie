@@ -821,7 +821,7 @@ function render(){
       +'<div class="qt">'+esc(q)+'</div>'
       +'<button class="listen" onclick="speak(QE('+it.pi+')['+it.qi+'])">🔊 Écouter la question</button>'
       +'<div class="faces'+(BAND!=='a'?' f3':'')+'">'+SCE().map(s=>'<button class="face '+(ex===s.v?'sel':'')+'" onclick="pick('+it.pi+','+it.qi+','+s.v+',this)"><span class="e">'+s.e+'</span><span class="l">'+s.l+'</span></button>').join('')+'</div></div>';
-    nav.innerHTML='<button class="btn sec" onclick="prev()" '+(cur===0?'style="visibility:hidden"':'')+'>← Avant</button>';
+    nav.innerHTML=(cur>0?'<button class="backarrow" onclick="prev()" aria-label="Question précédente"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'');
     if(AUTO)setTimeout(()=>speak(q),450);
   } else {
     const g=GROUPS[cur];
@@ -838,7 +838,9 @@ function render(){
 }
 
 function pick(pi,qi,v,btn){
-  const p=PETALS[pi];if(!ans[p.id])ans[p.id]={};ans[p.id][qi]=v;
+  const p=PETALS[pi];if(!ans[p.id])ans[p.id]={};
+  const wasDone=!IS_E&&GROUPS[cur].every(function(x){return Object.keys(ans[PETALS[x].id]||{}).length>=QP(x).length;});
+  ans[p.id][qi]=v;
   sfx('l'+v);
   if(v>=4)burst(btn,6);
   if(IS_E){
@@ -850,6 +852,8 @@ function pick(pi,qi,v,btn){
     card.querySelectorAll('.so').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
     document.getElementById('fl-mini').innerHTML=flower(miniStates());
     setProg(answeredPct());
+    const nowDone=GROUPS[cur].every(function(x){return Object.keys(ans[PETALS[x].id]||{}).length>=QP(x).length;});
+    if(!wasDone&&nowDone&&cur<GROUPS.length-1){const at=cur;setTimeout(function(){if(cur===at)next();},650);}
   }
 }
 document.addEventListener('keydown',function(e){var pq=document.getElementById('p-q');if(!pq||!pq.classList.contains('active')||IS_E)return;if(e.key==='ArrowRight'&&cur<GROUPS.length-1)next();if(e.key==='ArrowLeft')prev();});
