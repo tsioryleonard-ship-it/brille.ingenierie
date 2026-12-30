@@ -425,6 +425,22 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .wbtn .wico{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
 .wbtn .wt{font-weight:700;line-height:1.2}
 .wbtn small{margin-top:0!important}
+/* accueil épuré */
+#p-home .hero .flower{margin-bottom:34px!important}
+#p-home .tag.intro{margin:0 0 14px!important}
+#p-home .tag.intro b{color:#261f2b!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+#p-home .intro-p{margin:0 0 10px!important;line-height:1.9!important}
+#p-home .intro-p .l2{margin-top:10px}
+#p-home .choice{margin-top:34px!important;gap:18px}
+.mk{flex:1;min-width:0;background:#fff;border:1.5px solid #e6e0ee;border-radius:26px;padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:inherit;color:#261f2b;box-shadow:none;cursor:pointer}
+.mk b{font-size:clamp(16px,4.6vw,19px);margin-top:6px}
+.mk small{font-size:clamp(12px,3.4vw,14px);color:#5d5463;font-weight:600}
+.mk .ic{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f6f3fa}
+.mk .ice{background:#eaf6fb}
+.lnk{background:none;border:0;font-family:inherit;font-weight:700;font-size:14px;color:#5d5463;text-decoration:underline;cursor:pointer;margin:0 auto}
+.whorow{display:flex;gap:12px;width:100%}
+#p-home .install .btn{background:none;border:0;box-shadow:none;color:#5d5463;font-size:13px;font-weight:700;text-decoration:underline;padding:6px}
+#p-home .install{margin-top:8px}
 </style></head>
 <body>
 <div class="deco" id="deco"></div>
@@ -440,7 +456,7 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
       <div class="flower flower-hero" id="fl-hero" aria-hidden="true"></div>
       
       <p class="intro-p"><span class="num" style="background:#f5abaf">7</span> pétales, <span class="num" style="background:#a4c2e7">14</span> questions, <span class="num" style="background:#cbe1b6">3</span> minutes.<span class="l2">L'enfant et le parent répondent, puis comparent leurs fleurs.</span></p>
-      <div class="choice"><div class="whorow"><button class="btn big wbtn" style="background:var(--ciel);color:#111" onclick="choose('enfant')"><span class="wico"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#f8f4b8" stroke="#261f2b" stroke-width="2"/><circle cx="14.5" cy="17" r="1.8" fill="#261f2b"/><circle cx="25.5" cy="17" r="1.8" fill="#261f2b"/><path d="M12.5 23.5 Q20 31 27.5 23.5" fill="none" stroke="#261f2b" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="wt">Enfant ou ado</span><small>Ce que je vis</small></button><button class="btn big wbtn" style="background:var(--orange)" onclick="choose('parent')"><span class="wico"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M6 20 L20 8 L34 20" fill="none" stroke="#261f2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 18 V32 H30 V18" fill="#fff" stroke="#261f2b" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 28.5 C14 24.5 15 20 18 20 C19.3 20 20 21 20 21 C20 21 20.7 20 22 20 C25 20 26 24.5 20 28.5Z" fill="#f5abaf"/></svg></span><span class="wt">Parent</span><small>Mon regard</small></button></div><button class="btn sec" onclick="openCompare('','')">🪞 Comparer nos deux fleurs</button></div>
+      <div class="choice"><div class="whorow"><button class="mk" onclick="choose('enfant')"><span class="ic ice"><svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true"><path d="M11 41 Q11 29 24 29 Q37 29 37 41 Z" fill="#a8dbeb" stroke="#261f2b" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="18" r="8" fill="#fff" stroke="#261f2b" stroke-width="2"/><path d="M39 8 L40.6 12.4 L45 14 L40.6 15.6 L39 20 L37.4 15.6 L33 14 L37.4 12.4 Z" fill="#f8f4b8" stroke="#261f2b" stroke-width="1.6" stroke-linejoin="round"/></svg></span><b>Enfant ou ado</b><small>Ce que je vis</small></button><button class="mk" onclick="choose('parent')"><span class="ic icp"><svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true"><path d="M5 41 Q5 27 18 27 Q31 27 31 41 Z" fill="#b8aed7" stroke="#261f2b" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="15.5" r="8" fill="#fff" stroke="#261f2b" stroke-width="2"/><path d="M26 41 Q26 33 34 33 Q43 33 43 41 Z" fill="#f5abaf" stroke="#261f2b" stroke-width="2" stroke-linejoin="round"/><circle cx="34.5" cy="25.5" r="5.5" fill="#fff" stroke="#261f2b" stroke-width="2"/></svg></span><b>Parent</b><small>Mon regard</small></button></div><button class="lnk" onclick="openCompare('','')">Comparer nos deux fleurs</button></div>
       <div class="install" id="install-box"><button class="btn" onclick="installApp()">📲 Installer sur mon appareil</button><div class="help" id="install-help"></div></div>
     </div>
   </div>
