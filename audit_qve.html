@@ -472,6 +472,10 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .tease h3.t{-webkit-text-stroke:0!important;font-weight:700;font-size:15px!important;color:#5d5463}
 #rc .btn-row{justify-content:center}
 .gobtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--orange,#f49f4c);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 10px rgba(244,159,76,.35)}
+.tease mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--pc,#f8f4b8) 75%,#fff) 52%);color:inherit;padding:0 .12em;border-radius:2px;font-weight:700}
+.tease .fp mark{background:linear-gradient(transparent 52%,rgba(255,255,255,.9) 52%)}
+.tease{border-left:0!important;padding-top:0!important;overflow:hidden}
+.tease h3.t{background:var(--pc)!important;color:#261f2b!important;font-size:16px!important;font-weight:700;margin:0 -18px 12px!important;padding:11px 18px!important;-webkit-text-stroke:0!important}
 </style></head>
 <body>
 <div class="deco" id="deco"></div>
@@ -720,13 +724,13 @@ const SFX={
   fanfare:()=>{[N.C5,N.E5,N.G5,N.C6].forEach((f,i)=>tone(f,i*.12,.3,'triangle',.18));tone(N.C6,.5,.8,'sine',.2);tone(N.G5,.5,.8,'sine',.12);tone(N.E5,.5,.8,'sine',.1);},
   tap:()=>{tone(800,0,.06,'square',.05);}
 };
-function sfx(n,a){if(SOUND&&SFX[n])SFX[n](a);}
+function sfx(n,a){if(SOUND&&MODE!=='parent'&&SFX[n])SFX[n](a);}
 function toggleSound(){SOUND=!SOUND;try{localStorage.setItem('qve_son',SOUND?'on':'off');}catch(e){}document.getElementById('snd').textContent=SOUND?'🔊':'🔇';if(SOUND)sfx('pop');}
 document.addEventListener('DOMContentLoaded',function(){document.getElementById('snd').textContent=SOUND?'🔊':'🔇';});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.btn.sec'))sfx('back');},true);
 
 /* ---------- OUTILS ---------- */
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);var sb=document.getElementById('snd');if(sb){var hide=(MODE==='parent'&&id!=='p-home');sb.style.display=hide?'none':'';if(hide&&typeof stopSpeak==='function')stopSpeak();}}
 function toast(m){const t=document.createElement('div');t.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:11px 22px;border-radius:30px;font-size:13px;font-weight:700;z-index:1000;max-width:90vw;text-align:center;';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
 function burst(el,n){const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};const cx=r.left+r.width/2,cy=r.top;const em=['✨','⭐','🌟','💫','🌸','🎉'];n=n||7;for(let i=0;i<n;i++){const s=document.createElement('div');s.className='particle';s.textContent=em[i%em.length];s.style.left=cx+'px';s.style.top=cy+'px';const a=i/n*Math.PI*2,d=50+Math.random()*40;s.style.setProperty('--tx',Math.cos(a)*d+'px');s.style.setProperty('--ty',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950);}}
 function score(pid){const a=ans[pid]||{};const v=Object.values(a);if(!v.length)return 0;return Math.round((v.reduce((x,y)=>x+y,0)/v.length-1)/4*100);}
@@ -831,13 +835,12 @@ function render(){
   } else {
     const g=GROUPS[cur];
     document.getElementById('pt').textContent='Pétale '+(cur+1)+' sur '+GROUPS.length;
-    qc.innerHTML='<div class="audio-bar"><button class="btn sec" onclick="readPage()">🔊 Écouter les questions</button><button class="btn sec stop" onclick="stopSpeak()" aria-label="Arrêter la lecture">⏹</button></div>'
-      +g.map(function(pi){const p=PETALS[pi],a=ans[p.id]||{};
+    qc.innerHTML=g.map(function(pi){const p=PETALS[pi],a=ans[p.id]||{};
         return '<div class="pblock'+(DIR?' sl-'+DIR:'')+'" style="--c:'+p.color+'"><div class="phead" style="background:'+p.color+'"><div class="pico">'+ICO(p)+'</div><div><div class="pnum">Pétale '+(pi+1)+' sur 7</div><h2 class="t">'+p.name+'</h2><small>'+p.sub+'</small></div></div>'
-        +QP(pi).map((q,qi)=>'<div class="qcard '+(a[qi]?'ok':'')+'" id="qc'+pi+'_'+qi+'"><div class="qrow"><div class="qtext">'+esc(q)+'</div><button class="lq" onclick="speakQ('+pi+','+qi+')" aria-label="Écouter la question">🔊</button></div><div class="scale">'
+        +QP(pi).map((q,qi)=>'<div class="qcard '+(a[qi]?'ok':'')+'" id="qc'+pi+'_'+qi+'"><div class="qrow"><div class="qtext">'+esc(q)+'</div></div><div class="scale">'
           +SC_P.map(s=>'<button class="so '+(a[qi]===s.v?'sel':'')+'" onclick="pick('+pi+','+qi+','+s.v+',this)"><span class="e">'+s.e+'</span><span class="l">'+s.l+'</span></button>').join('')+'</div></div>').join('')+'</div>';
       }).join('');
-    nav.innerHTML=(cur>0?'<button class="backarrow" onclick="prev()" aria-label="Pétale précédent"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'<span class="backarrow ghost"></span>')+(cur===GROUPS.length-1?'<button class="btn" style="flex:1" onclick="next()">🌸 Voir la fleur</button>':'<button class="backarrow" onclick="next()" aria-label="Pétale suivant"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+    nav.innerHTML=(cur>0?'<button class="backarrow" onclick="prev()" aria-label="Pétale précédent"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'<span class="backarrow ghost"></span>')+(cur===GROUPS.length-1?'<button class="btn" style="flex:1" onclick="next()">🌸 Voir la fleur</button>':(GROUPS[cur].every(function(x){return Object.keys(ans[PETALS[x].id]||{}).length>=QP(x).length;})?'<button class="backarrow" onclick="next()" aria-label="Pétale suivant"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':''));
     if(AUTO)setTimeout(readPage,500);
   }
 }
@@ -1086,13 +1089,13 @@ function crossView(nom,E,P){
 }
 
 const TEASE_P=[
-"Votre enfant peut s'organiser à sa façon : votre rôle est de l'encourager et de rester disponible.",
-"Il peut exprimer ses émotions à qui il veut, à sa manière. Être là pour l'écouter, c'est lui montrer qu'il peut compter sur vous.",
-"Votre enfant peut apprendre seul, avec d'autres ou avec vous : encouragez sa curiosité et laissez-lui le choix.",
-"Votre enfant choisit ses liens : vous pouvez l'encourager à s'entourer de personnes bienveillantes.",
-"Votre enfant a le droit de s'exprimer : écoutez-le, expliquez vos règles et laissez-lui une vraie place.",
-"Votre enfant sait souvent ce qui lui fait du bien : laissez-le choisir, et rappelez-lui que vous êtes là.",
-"Votre enfant peut briller à sa façon : remarquez ce dont il est fier, sans lui imposer vos attentes."];
+"Il peut s'organiser <mark>à sa façon</mark> : <mark>encouragez-le</mark> et restez disponible.",
+"Il peut dire ce qu'il ressent <mark>à qui il veut</mark>. <mark>Écoutez-le</mark> : il saura qu'il peut compter sur vous.",
+"Il peut apprendre seul ou à plusieurs : <mark>encouragez sa curiosité</mark>.",
+"<mark>Il choisit ses liens</mark> : encouragez-le à s'entourer de <mark>personnes bienveillantes</mark>.",
+"Il a <mark>le droit de s'exprimer</mark> : <mark>écoutez-le</mark> et expliquez vos règles.",
+"Il sait ce qui lui fait du bien : <mark>laissez-le choisir</mark>, vous êtes là.",
+"Il brille <mark>à sa façon</mark> : <mark>remarquez sa fierté</mark>, sans imposer vos attentes."];
 const TEASE_K=[
 "Tu peux t'organiser à ta façon, seul·e ou avec l'aide d'une personne en qui tu as confiance.",
 "Ce que tu ressens compte. Tu peux le dire à la personne de ton choix, ou le dessiner ou l'écrire.",
@@ -1116,16 +1119,16 @@ function TEASE(x,kid,act){
 }
 
 const ACTIONS={
- 1:"Proposez à votre enfant de choisir son petit rituel du quotidien (ranger, préparer le sac, le coucher), seul ou avec votre aide, comme il préfère.",
- 2:"Laissez-lui des moyens de dire ce qu'il ressent, à vous ou à une autre personne de confiance, en parlant, en dessinant ou en écrivant. Vous écoutez, sans chercher à corriger.",
- 3:"Proposez-lui d'explorer ce qui l'intéresse à sa façon : seul, avec des copains ou avec vous, s'il en a envie.",
- 4:"Rendez-vous disponible pour dix minutes sans écran, si votre enfant le souhaite, avec le jeu ou la discussion qu'il choisit.",
- 5:"Demandez-lui ce qu'il pense d'une règle de la maison, expliquez pourquoi elle existe, et écoutez son avis.",
- 6:"Laissez-le choisir comment bouger ou se reposer cette semaine, seul ou avec d'autres, et soutenez son choix.",
- 7:"Invitez-le à dire ou à montrer ce dont il est fier cette semaine, à la personne de son choix, et accueillez-le avec enthousiasme."
+ 1:"Il choisit son <mark>petit rituel</mark> du quotidien (ranger, sac, coucher), avec ou sans votre aide.",
+ 2:"Offrez-lui <mark>un moyen de dire</mark> ce qu'il ressent : parler, dessiner ou écrire. Vous <mark>écoutez</mark>, sans corriger.",
+ 3:"Proposez-lui d'<mark>explorer ce qui l'intéresse</mark>, seul, avec des copains ou avec vous.",
+ 4:"<mark>Dix minutes sans écran</mark> avec le jeu ou la discussion qu'il choisit.",
+ 5:"Demandez-lui <mark>ce qu'il pense</mark> d'une règle de la maison et écoutez son avis.",
+ 6:"Il choisit <mark>comment bouger ou se reposer</mark> cette semaine, et vous soutenez son choix.",
+ 7:"Invitez-le à dire <mark>ce dont il est fier</mark> cette semaine, à la personne de son choix."
 };
 function ACTIONDET(p){
-  return '<details class="act"><summary style="background:color-mix(in srgb,'+p.color+' 38%,#fff)">Ma petite action</summary><div class="actb"><p>Une seule idée à tester cette semaine : laissez votre enfant choisir sa façon de faire, vous restez là en soutien.</p><div class="fp" style="background:color-mix(in srgb,'+p.color+' 38%,#fff)"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
+  return '<details class="act"><summary style="background:color-mix(in srgb,'+p.color+' 38%,#fff)">Ma petite action</summary><div class="actb"><div class="fp" style="background:color-mix(in srgb,'+p.color+' 38%,#fff)"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
 }
 function CTA(p){
   return '<div class="fete" style="background:linear-gradient(180deg,#e9f3dc 0%,#fff 75%)"><div class="ft" style="margin-bottom:10px">Pour aller plus loin</div>'
@@ -1139,7 +1142,7 @@ function sendToSheet(sc,g){
   const q='mode='+MODE+'&prenom='+encodeURIComponent(info.prenom||'')+'&age='+encodeURIComponent(info.age||'')+'&score_global='+g+sc.map((x,i)=>'&p'+(i+1)+'='+x.s).join('');
   try{const i=new Image();i.src=SHEET_URL+'?'+q;}catch(e){}
 }
-function restart(){stopSpeak();sfx('back');ans={};cur=0;PENDING_P='';go('p-home');}
+function restart(){stopSpeak();sfx('back');MODE='enfant';ans={};cur=0;PENDING_P='';go('p-home');}
 /* Titre de l'en-tête : lettres colorées comme le « Bienvenue » d'Étincelle */
 (function(){const t=document.querySelector('.top .tag');if(!t)return;const full=t.textContent,parts=full.split(' · '),cols=['#f49f4c','#a4c2e7','#f5abaf','#cbe1b6','#b8aed7','#a8dbeb'];let k=0;
 t.setAttribute('aria-label',full);
