@@ -472,10 +472,10 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .tease h3.t{-webkit-text-stroke:0!important;font-weight:700;font-size:15px!important;color:#5d5463}
 #rc .btn-row{justify-content:center}
 .gobtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--orange,#f49f4c);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 10px rgba(244,159,76,.35)}
-.tease mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--pc,#f8f4b8) 75%,#fff) 52%);color:inherit;padding:0 .12em;border-radius:2px;font-weight:700}
-.tease .fp mark{background:linear-gradient(transparent 52%,rgba(255,255,255,.9) 52%)}
 .tease{border-left:0!important;padding-top:0!important;overflow:hidden}
 .tease h3.t{background:var(--pc)!important;color:#261f2b!important;font-size:16px!important;font-weight:700;margin:0 -18px 12px!important;padding:11px 18px!important;-webkit-text-stroke:0!important}
+.kw{font-weight:700;color:color-mix(in oklab,var(--pc,#5d5463) 58%,#000)}
+.tease .act summary{color:#261f2b;font-weight:700}
 </style></head>
 <body>
 <div class="deco" id="deco"></div>
@@ -1089,13 +1089,13 @@ function crossView(nom,E,P){
 }
 
 const TEASE_P=[
-"Il peut s'organiser <mark>à sa façon</mark> : <mark>encouragez-le</mark> et restez disponible.",
-"Il peut dire ce qu'il ressent <mark>à qui il veut</mark>. <mark>Écoutez-le</mark> : il saura qu'il peut compter sur vous.",
-"Il peut apprendre seul ou à plusieurs : <mark>encouragez sa curiosité</mark>.",
-"<mark>Il choisit ses liens</mark> : encouragez-le à s'entourer de <mark>personnes bienveillantes</mark>.",
-"Il a <mark>le droit de s'exprimer</mark> : <mark>écoutez-le</mark> et expliquez vos règles.",
-"Il sait ce qui lui fait du bien : <mark>laissez-le choisir</mark>, vous êtes là.",
-"Il brille <mark>à sa façon</mark> : <mark>remarquez sa fierté</mark>, sans imposer vos attentes."];
+"Il peut s'organiser <b class='kw'>à sa façon</b> : <b class='kw'>encouragez-le</b> et restez disponible.",
+"Il peut dire ce qu'il ressent <b class='kw'>à qui il veut</b>. <b class='kw'>Écoutez-le</b> : il saura qu'il peut compter sur vous.",
+"Il peut apprendre seul ou à plusieurs : <b class='kw'>encouragez sa curiosité</b>.",
+"<b class='kw'>Il choisit ses liens</b> : encouragez-le à s'entourer de <b class='kw'>personnes bienveillantes</b>.",
+"Il a <b class='kw'>le droit de s'exprimer</b> : <b class='kw'>écoutez-le</b> et expliquez vos règles.",
+"Il sait ce qui lui fait du bien : <b class='kw'>laissez-le choisir</b>, vous êtes là.",
+"Il brille <b class='kw'>à sa façon</b> : <b class='kw'>remarquez sa fierté</b>, sans imposer vos attentes."];
 const TEASE_K=[
 "Tu peux t'organiser à ta façon, seul·e ou avec l'aide d'une personne en qui tu as confiance.",
 "Ce que tu ressens compte. Tu peux le dire à la personne de ton choix, ou le dessiner ou l'écrire.",
@@ -1119,16 +1119,16 @@ function TEASE(x,kid,act){
 }
 
 const ACTIONS={
- 1:"Il choisit son <mark>petit rituel</mark> du quotidien (ranger, sac, coucher), avec ou sans votre aide.",
- 2:"Offrez-lui <mark>un moyen de dire</mark> ce qu'il ressent : parler, dessiner ou écrire. Vous <mark>écoutez</mark>, sans corriger.",
- 3:"Proposez-lui d'<mark>explorer ce qui l'intéresse</mark>, seul, avec des copains ou avec vous.",
- 4:"<mark>Dix minutes sans écran</mark> avec le jeu ou la discussion qu'il choisit.",
- 5:"Demandez-lui <mark>ce qu'il pense</mark> d'une règle de la maison et écoutez son avis.",
- 6:"Il choisit <mark>comment bouger ou se reposer</mark> cette semaine, et vous soutenez son choix.",
- 7:"Invitez-le à dire <mark>ce dont il est fier</mark> cette semaine, à la personne de son choix."
+ 1:"Il choisit son <b class='kw'>petit rituel</b> du quotidien (ranger, sac, coucher), avec ou sans votre aide.",
+ 2:"Offrez-lui <b class='kw'>un moyen de dire</b> ce qu'il ressent : parler, dessiner ou écrire. Vous <b class='kw'>écoutez</b>, sans corriger.",
+ 3:"Proposez-lui d'<b class='kw'>explorer ce qui l'intéresse</b>, seul, avec des copains ou avec vous.",
+ 4:"<b class='kw'>Dix minutes sans écran</b> avec le jeu ou la discussion qu'il choisit.",
+ 5:"Demandez-lui <b class='kw'>ce qu'il pense</b> d'une règle de la maison et écoutez son avis.",
+ 6:"Il choisit <b class='kw'>comment bouger ou se reposer</b> cette semaine, et vous soutenez son choix.",
+ 7:"Invitez-le à dire <b class='kw'>ce dont il est fier</b> cette semaine, à la personne de son choix."
 };
 function ACTIONDET(p){
-  return '<details class="act"><summary style="background:color-mix(in srgb,'+p.color+' 38%,#fff)">Ma petite action</summary><div class="actb"><div class="fp" style="background:color-mix(in srgb,'+p.color+' 38%,#fff)"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
+  return '<details class="act" style="--pc:'+p.color+'"><summary style="background:color-mix(in srgb,'+p.color+' 62%,#fff)">Ma petite action</summary><div class="actb"><div class="fp" style="background:color-mix(in srgb,'+p.color+' 38%,#fff)"><span class="fi">'+ICO(p)+'</span><span class="fn" style="font-weight:600">'+ACTIONS[p.id]+'</span></div></div></details>';
 }
 function CTA(p){
   return '<div class="fete" style="background:linear-gradient(180deg,#e9f3dc 0%,#fff 75%)"><div class="ft" style="margin-bottom:10px">Pour aller plus loin</div>'
