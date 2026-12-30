@@ -451,6 +451,21 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .agebtn img{width:38px!important;height:38px!important}
 .agebtn b{font-size:10.5px!important;letter-spacing:-.2px}
 .agebtn small{font-size:9.5px!important}
+.cmpd{padding:14px 18px!important}
+.cmpd summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:700;font-size:16px;font-family:'Gruppo','Quicksand',sans-serif}
+.cmpd summary::-webkit-details-marker{display:none}
+.cmpd summary i{font-style:normal;font-size:24px;transition:transform .2s;color:#5d5463}
+.cmpd[open] summary i{transform:rotate(90deg)}
+.cmpd[open] summary{margin-bottom:8px}
+.cmpd p{margin:0}
+.tease{padding:14px 18px!important}
+.tease h3.t{font-size:16px!important;margin:0 0 6px!important}
+.tease p{margin:0!important;font-size:14px!important;line-height:1.5!important}
+.tease p:first-of-type{font-size:15px!important}
+.tease p+p{margin-top:5px!important}
+.tease .act{margin-top:8px!important}
+.backarrow{width:52px;height:52px;border-radius:50%;border:2px solid #e8e8e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+#qnav{justify-content:flex-start;gap:12px}
 </style></head>
 <body>
 <div class="deco" id="deco"></div>
@@ -815,8 +830,8 @@ function render(){
         return '<div class="pblock'+(DIR?' sl-'+DIR:'')+'" style="--c:'+p.color+'"><div class="phead" style="background:'+p.color+'"><div class="pico">'+ICO(p)+'</div><div><div class="pnum">Pétale '+(pi+1)+' sur 7</div><h2 class="t">'+p.name+'</h2><small>'+p.sub+'</small></div></div>'
         +QP(pi).map((q,qi)=>'<div class="qcard '+(a[qi]?'ok':'')+'" id="qc'+pi+'_'+qi+'"><div class="qrow"><div class="qtext">'+esc(q)+'</div><button class="lq" onclick="speakQ('+pi+','+qi+')" aria-label="Écouter la question">🔊</button></div><div class="scale">'
           +SC_P.map(s=>'<button class="so '+(a[qi]===s.v?'sel':'')+'" onclick="pick('+pi+','+qi+','+s.v+',this)"><span class="e">'+s.e+'</span><span class="l">'+s.l+'</span></button>').join('')+'</div></div>').join('')+'</div>';
-      }).join('')+'<p class="swipehint">← Glisse pour changer de pétale →</p>';
-    nav.innerHTML='<button class="btn sec" onclick="prev()" '+(cur===0?'style="visibility:hidden"':'')+'>← Précédent</button><button class="btn" onclick="next()">'+(cur===GROUPS.length-1?'🌸 Voir la fleur':'Suivant →')+'</button>';
+      }).join('')+'<p class="swipehint">'+(cur===0?'Glisse vers la gauche pour passer au pétale suivant →':cur===GROUPS.length-1?'← Glisse vers la droite pour revenir':'← Glisse pour changer de pétale →')+'</p>';
+    nav.innerHTML=(cur>0?'<button class="backarrow" onclick="prev()" aria-label="Retour au pétale précédent"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#5d5463" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'')+(cur===GROUPS.length-1?'<button class="btn" style="flex:1" onclick="next()">🌸 Voir la fleur</button>':'');
     if(AUTO)setTimeout(readPage,500);
   }
 }
@@ -836,6 +851,7 @@ function pick(pi,qi,v,btn){
     setProg(answeredPct());
   }
 }
+document.addEventListener('keydown',function(e){var pq=document.getElementById('p-q');if(!pq||!pq.classList.contains('active')||IS_E)return;if(e.key==='ArrowRight'&&cur<GROUPS.length-1)next();if(e.key==='ArrowLeft')prev();});
 function prev(){if(cur>0){sfx('back');DIR='r';cur--;render();window.scrollTo(0,0);}}
 function next(){
   const ok=GROUPS[cur].every(function(pi){return Object.keys(ans[PETALS[pi].id]||{}).length>=QP(pi).length;});
@@ -992,9 +1008,9 @@ function results(){stopSpeak();
       h+='<div class="rhero"><h2 class="t">🌸 '+(nom?'La fleur de '+nom:'La fleur de votre enfant')+'</h2><p>'+msg+'</p></div>'+fl;
       h+=BLOOM(top,allOK,false);
       h+=allOK?'':TEASE(low,false);
-      h+='<div class="box" style="background:var(--jaune)"><h3 class="t">🪞 Et si on regardait nos deux fleurs ?</h3><p>Votre enfant peut faire sa fleur maintenant, sur cet appareil : vous verrez ensemble où vos regards se rejoignent ou diffèrent.</p><div style="text-align:center;margin-top:12px">'
-        +('<button class="btn" onclick="toChild(\''+pcode+'\')">🌈 Faire la fleur avec mon enfant</button>')
-        +'</div><div class="hint" style="text-align:center;margin-top:12px">Votre code, si vous préférez comparer plus tard ou sur un autre appareil : <b>'+pcode+'</b> <button class="btn sec" style="padding:6px 14px;font-size:12px;margin-left:6px" onclick="copyCode(\''+pcode+'\')">📋 Copier</button><br><br><button class="btn sec" style="padding:8px 16px;font-size:13px" onclick="openCompare(\'\',\''+pcode+'\')">🪞 J\'ai déjà le code de mon enfant</button></div></div>';
+      h+='<details class="box cmpd" style="background:var(--jaune)"><summary><span>🪞 Et si on regardait nos deux fleurs ?</span><i>›</i></summary><p>Votre enfant peut faire sa fleur maintenant, sur cet appareil : vous verrez ensemble où vos regards se rejoignent ou diffèrent.</p><div style="text-align:center;margin-top:10px">'
+        +('<button class="btn" onclick="toChild(\''+pcode+'\')">Faire la fleur avec mon enfant</button>')
+        +'</div><div class="hint" style="text-align:center;margin-top:10px">Pour comparer plus tard ou sur un autre appareil, votre code : <b>'+pcode+'</b> <button class="btn sec" style="padding:5px 12px;font-size:12px;margin-left:4px" onclick="copyCode(\''+pcode+'\')">Copier</button><br><button class="lnk" style="margin-top:10px" onclick="openCompare(\'\',\''+pcode+'\')">J\'ai déjà le code de mon enfant</button></div></details>';
       h+=FOOT(false,sorted,'Cet aperçu est un support de réflexion ; ce n\'est pas un diagnostic. En cas d\'inquiétude, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).',true);
       h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Refaire l\'audit</button></div>';
     }
@@ -1085,7 +1101,7 @@ const TEASE_A=[
 "Tu peux choisir ce dont tu es fier·ère et te lancer dans ce qui te passionne, avec les personnes qui te soutiennent."];
 function TEASE(x,kid,act){
   const p=x.p;
-  return '<div class="box" style="background:'+p.color+'"><h3 class="t">💧 '+(kid?'Un pétale a envie d\'être arrosé':'Le pétale à arroser en premier')+'</h3><p style="font-size:1.15em">'+ICO(p,'ti')+' <b>'+p.name+'</b></p>'
+  return '<div class="box tease" style="background:'+p.color+'"><h3 class="t">💧 '+(kid?'Un pétale a envie d\'être arrosé':'Le pétale à arroser en premier')+'</h3><p style="font-size:1.15em">'+ICO(p,'ti')+' <b>'+p.name+'</b></p>'
    +'<p style="margin-top:8px">'+(kid?(BAND==='a'?TEASE_A:TEASE_K)[p.id-1]:TEASE_P[p.id-1])+'</p>'+((!kid||act)?ACTIONDET(p):'')+'</div>';
 }
 
