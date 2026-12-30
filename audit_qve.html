@@ -467,6 +467,11 @@ p,.tip,.act,.xq,.xnote,.note,.lock>div:last-child,.card p.s,.box p,.rhero p,.her
 .backarrow{width:52px;height:52px;border-radius:50%;border:2px solid #e8e8e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
 #qnav{justify-content:space-between;gap:12px}
 .backarrow.ghost{visibility:hidden;border:0}
+#rc .box h3 .hl{background:none!important;padding:0!important;margin:0!important}
+.tease{border-left:8px solid var(--pc,#f5abaf)!important}
+.tease h3.t{-webkit-text-stroke:0!important;font-weight:700;font-size:15px!important;color:#5d5463}
+#rc .btn-row{justify-content:center}
+.gobtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--orange,#f49f4c);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 10px rgba(244,159,76,.35)}
 </style></head>
 <body>
 <div class="deco" id="deco"></div>
@@ -997,11 +1002,11 @@ function results(){stopSpeak();
     h+='<div class="rhero"><h2 class="t">🌸 '+(nom?'La fleur de '+nom:(BAND==='t'?'La fleur de l\'enfant':'Ta fleur'))+' !</h2><p>'+RES[BAND].hero+'</p></div>'+fl;
     h+=BLOOM(top,allOK,true);
     h+=allOK?'':TEASE(low,true,BAND==='t');
-    h+='<div class="box" style="background:var(--jaune)"><h3 class="t">👨‍👩‍👧 Au tour du parent</h3><p>'+RES[BAND].adult+'</p><div style="text-align:center;margin:12px 0 4px">'
-      +(PENDING_P?'<button class="btn" onclick="openCompare(\''+code+'\',\''+PENDING_P+'\')">🪞 Voir nos deux fleurs</button>':'<button class="btn" onclick="toParent(\''+code+'\')">Passer au parent →</button>')
-      +'</div><div class="hint" style="text-align:center;margin-top:10px">Autre appareil ? Mon code : <b>'+code+'</b> <button class="btn sec" style="padding:6px 14px;font-size:12px;margin-left:6px" onclick="copyCode(\''+code+'\')">📋 Copier</button></div></div>';
+    h+='<details class="box cmpd" style="background:#fff"><summary><span>👨‍👩‍👧 Au tour du parent</span><i>›</i></summary><p>'+RES[BAND].adult+'</p><div style="text-align:center;margin:12px 0 4px">'
+      +(PENDING_P?'<button class="btn" onclick="openCompare(\''+code+'\',\''+PENDING_P+'\')">🪞 Voir nos deux fleurs</button>':'<button class="gobtn" onclick="toParent(\''+code+'\')" aria-label="Passer au parent" title="Passer au parent"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')
+      +'</div><div class="hint" style="text-align:center;margin-top:10px">Autre appareil ? Mon code : <b>'+code+'</b> <button class="btn sec" style="padding:6px 14px;font-size:12px;margin-left:6px" onclick="copyCode(\''+code+'\')">📋 Copier</button></div></details>';
     h+=FOOT(BAND!=='t',sorted,RES[BAND].note,BAND==='t');
-    h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Rejouer</button></div>';
+    h+='<div class="btn-row"><button class="backarrow" onclick="restart()" aria-label="Rejouer" title="Rejouer"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="#5d5463" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="#5d5463" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
   } else {
     const cc=info.code?parseCode(info.code):null;
     const pcode='QVP-'+sc.map(x=>Math.round(x.s*9/100)).join('');
@@ -1017,7 +1022,7 @@ function results(){stopSpeak();
         +('<button class="btn" onclick="toChild(\''+pcode+'\')">Faire la fleur avec mon enfant</button>')
         +'</div><div class="hint" style="text-align:center;margin-top:10px">Pour comparer plus tard ou sur un autre appareil, votre code : <b>'+pcode+'</b> <button class="btn sec" style="padding:5px 12px;font-size:12px;margin-left:4px" onclick="copyCode(\''+pcode+'\')">Copier</button><br><button class="lnk" style="margin-top:10px" onclick="openCompare(\'\',\''+pcode+'\')">J\'ai déjà le code de mon enfant</button></div></details>';
       h+=FOOT(false,sorted,'Cet aperçu est un support de réflexion ; ce n\'est pas un diagnostic. En cas d\'inquiétude, rapprochez-vous d\'un professionnel (médecin, psychologue, équipe éducative).',true);
-      h+='<div class="btn-row"><button class="btn sec" onclick="restart()">↺ Refaire l\'audit</button></div>';
+      h+='<div class="btn-row"><button class="backarrow" onclick="restart()" aria-label="Rejouer" title="Rejouer"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="#5d5463" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="#5d5463" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
     }
   }
   document.getElementById('rc').innerHTML=h;
@@ -1106,7 +1111,7 @@ const TEASE_A=[
 "Tu peux choisir ce dont tu es fier·ère et te lancer dans ce qui te passionne, avec les personnes qui te soutiennent."];
 function TEASE(x,kid,act){
   const p=x.p;
-  return '<div class="box tease" style="background:'+p.color+'"><h3 class="t">💧 '+(kid?'Un pétale a envie d\'être arrosé':'Le pétale à arroser en premier')+'</h3><p style="font-size:1.15em">'+ICO(p,'ti')+' <b>'+p.name+'</b></p>'
+  return '<div class="box tease" style="background:#fff;--pc:'+p.color+'"><h3 class="t">💧 '+(kid?'Un pétale a envie d\'être arrosé':'Le pétale à arroser en premier')+'</h3><p style="font-size:1.15em">'+ICO(p,'ti')+' <b>'+p.name+'</b></p>'
    +'<p style="margin-top:8px">'+(kid?(BAND==='a'?TEASE_A:TEASE_K)[p.id-1]:TEASE_P[p.id-1])+'</p>'+((!kid||act)?ACTIONDET(p):'')+'</div>';
 }
 
